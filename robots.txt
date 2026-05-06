@@ -34,4 +34,4 @@ Disallow: /*.sql$
 Disallow: /*.zip$
 
 # Sitemap für bessere SEO
-Sitemap: https://www.ku-le.cc/sitemap.xml
+Sitemap: https://ku-le.cc/sitemap.xml
