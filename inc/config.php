@@ -57,4 +57,16 @@ return [
         'to'      => 'info@ku-le.cc',            // Empfänger der Formular-Anfragen
         'from'    => 'web@ku-le.cc',             // Absender (Domain muss ku-le.cc sein, sonst Spam)
     ],
+
+    // Für die Datenschutzerklärung. Bei Umzug ins EU-Rechenzentrum: 'region' => 'eu'
+    'hosting' => [
+        'provider' => 'Namecheap, Inc. (USA)',
+        'region'   => 'us',                      // 'us' = Phoenix (USA), 'eu' = Amsterdam (Niederlande)
+    ],
+
+    // Wie lange Anfragen aufbewahrt werden (Datenschutzerklärung) – mit Nikola abgestimmt halten
+    'retention' => [
+        'inquiry_months' => 6,                   // Anfragen ohne Geschäftsabschluss
+        'contract_years' => 7,                   // Unterlagen zu Kauf/Verkauf (§ 132 BAO)
+    ],
 ];

@@ -311,3 +311,17 @@ Zweiter Absatz.",
 **Hero-Fotos** (`assets/img/hero/`): je Seite 3 Größen `-640`, `-1024`, `-1280` als WebP
 (`home-*` Startseite, `ankauf-*` Auto verkaufen, `fahrzeuge-*` Fahrzeuge). Echte Fotos → `_roh/` → Claude erzeugt die Größen.
 Hinweis: `home` wird per CSS gespiegelt (Auto schaut nach links) – bei neuem Foto prüfen.
+
+---
+
+## Datenschutz – Stand Dezember 2026
+
+- [x] Text überarbeitet (Hosting USA + Standardvertragsklauseln, Fotos/GPS, sessionStorage § 165 TKG, Speicherdauer, Empfänger, WhatsApp, OSM-Karte)
+- [ ] **Milos:** Serverstandort bestätigen (Namecheap-Support/Live-Chat fragen: "In which datacenter is server premium55?").
+      IP 198.54.120.151 = US-Netz von Namecheap, Ping ~200 ms → sehr wahrscheinlich Phoenix (USA).
+- [ ] **Milos:** DPA im Browser öffnen (namecheap.com/legal/universal/data-processing-addendum) und nach
+      "Standard Contractual Clauses" suchen – der Text verweist darauf. Falls nicht enthalten → Bescheid geben.
+- [ ] **Empfehlung:** Umzug ins EU-Rechenzentrum Amsterdam (Billing per Live-Chat, kleiner Aufpreis) →
+      kein Drittlandtransfer mehr, Seite schneller für Österreich. Danach in `inc/config.php` `hosting.region` auf `'eu'`.
+      Achtung: SMTP-Host in `/home/dimiogei/ku-le-mail.php` kann sich dabei ändern.
+- [ ] **Nikola:** Speicherdauer bestätigen (jetzt: Anfragen 6 Monate, Geschäftsunterlagen 7 Jahre) → `inc/config.php` `retention`
