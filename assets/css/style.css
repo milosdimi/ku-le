@@ -1252,3 +1252,102 @@ ul { padding-left: 1.2em; }
 .check-list--cols { grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
 .check-list--cols .icon { color: var(--c-blue-500); }
 .vehicle-badge--inline { position: static; display: inline-block; margin-left: .5rem; vertical-align: middle; }
+
+/* ---------- 11. Fahrzeug-Verwaltung (/verwaltung, intern) ---------- */
+.page-head--admin { padding: calc(var(--header-h) + 1.5rem) 0 1.5rem; }
+.page-head--admin h1 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.2rem); }
+.admin-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.admin .form-status { margin-bottom: 1.25rem; }
+.admin-narrow { max-width: 440px; margin: 0 auto; }
+.admin-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+.admin-toolbar h2 { margin: 0; font-size: 1.35rem; }
+.admin-back { margin: 0 0 1rem; }
+.admin-back a { display: inline-flex; align-items: center; gap: .4rem; font-weight: 600; }
+
+.admin-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+.admin-item {
+  display: grid;
+  grid-template-columns: 96px 1fr auto;
+  grid-template-areas: "media body body" "status status actions";
+  gap: .75rem 1rem;
+  align-items: center;
+  padding: .85rem;
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+.admin-item__media {
+  grid-area: media;
+  display: grid; place-items: center;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--c-blue-100);
+  color: var(--c-blue-500);
+  font-size: 2rem;
+}
+.admin-item__media img { width: 100%; height: 100%; object-fit: cover; }
+.admin-item__body { grid-area: body; min-width: 0; }
+.admin-item__title { display: block; font-weight: 700; color: var(--c-text); line-height: 1.3; }
+.admin-item__meta { margin: .25rem 0 0; font-size: .9rem; color: var(--c-text-muted); }
+.admin-item__status { grid-area: status; }
+.admin-item__actions { grid-area: actions; display: flex; gap: .4rem; justify-content: flex-end; align-items: center; }
+@media (min-width: 760px) {
+  .admin-item { grid-template-columns: 120px 1fr 220px auto; grid-template-areas: "media body status actions"; }
+}
+
+.status-select {
+  width: 100%;
+  padding: .55rem .75rem;
+  border: 1.5px solid var(--c-border);
+  border-radius: var(--radius-sm);
+  font: inherit; font-size: .9rem; font-weight: 600;
+  background: #fff;
+}
+.status-select--verfuegbar { border-color: var(--c-success); color: var(--c-success); }
+.status-select--reserviert { border-color: #d97706; color: #b45309; }
+.status-select--verkauft { border-color: var(--c-error); color: var(--c-error); }
+.status-select--entwurf { border-style: dashed; color: var(--c-text-muted); }
+
+.icon-btn {
+  display: inline-grid; place-items: center;
+  width: 2.5rem; height: 2.5rem;
+  border: 1.5px solid var(--c-border);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  color: var(--c-text);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.icon-btn:hover:not([disabled]) { border-color: var(--c-blue-500); color: var(--c-blue-500); }
+.icon-btn[disabled] { opacity: .35; cursor: default; }
+.icon-btn--danger:hover:not([disabled]) { border-color: var(--c-error); color: var(--c-error); }
+.btn--danger { background: #fff; color: var(--c-error); border-color: currentColor; }
+.btn--danger:hover { background: #fdecea; color: var(--c-error); }
+
+.admin-photos { margin-bottom: 1.5rem; }
+.admin-photos > .muted { margin-top: -.5rem; font-size: .9rem; }
+.admin-upload { cursor: pointer; }
+.admin-upload:focus-within { outline: 3px solid var(--c-blue-400); outline-offset: 2px; }
+.admin-photos__grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: .75rem;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+.admin-photo { position: relative; border-radius: var(--radius-sm); overflow: hidden; background: var(--c-bg-soft); }
+.admin-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.admin-photo:first-child::before {
+  content: "Titelbild";
+  position: absolute; top: .4rem; left: .4rem;
+  padding: .15rem .5rem;
+  border-radius: 999px;
+  background: var(--c-blue-500); color: #fff;
+  font-size: .75rem; font-weight: 700;
+}
+.admin-photo__tools { display: flex; justify-content: space-between; gap: .3rem; padding: .4rem; }
+.admin-photo__tools .icon-btn { width: 2.25rem; height: 2.25rem; }
+.admin-photo.is-busy { opacity: .5; }
+
+.admin-form h2 { margin-bottom: .25rem; font-size: 1.35rem; }
+.field__error { margin: 0; color: var(--c-error); font-size: .9rem; font-weight: 600; }
+.admin-delete { margin-top: 1.5rem; text-align: right; }

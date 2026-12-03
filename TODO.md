@@ -245,11 +245,12 @@ ku-le.cc/                      (= Repo = Webroot)
    - Offen: Startseiten-Kacheln auf `/ankauf?art=…` verlinken; auf dem Server `upload_max_filesize`/`post_max_size` prüfen (≥ 20 MB)
 4. **Phase 4 – Fahrzeugbestand** ✅ erledigt (Dezember 2026)
    - `/fahrzeuge` (Liste mit Filter nach Art), `/fahrzeuge/<id>` (Detail mit Fotogalerie, Eckdaten, Anrufen/WhatsApp/E-Mail)
-   - Daten in `data/fahrzeuge.json` (gesperrt per .htaccess), Fotos in `assets/img/fahrzeuge/<id>/`
+   - Daten in `data/fahrzeuge.json` (gesperrt per .htaccess, nicht im Git), Fotos in `assets/img/fahrzeuge/<id>/`
    - Schema.org `Car`/`Vehicle` mit Angebot, `/sitemap.xml` wird automatisch erzeugt (sitemap.php)
    - Startseite: "Aktuelle Fahrzeuge" (nur wenn welche eingetragen sind), Karten "Was wir ankaufen" verlinken auf den Funnel
    - Leer = freundlicher Hinweis + "Suchwunsch per WhatsApp"
    - Lokal (php -S) erscheinen Beispiel-Fahrzeuge aus `dev/fahrzeuge.demo.json`, solange die echte Liste leer ist
+   - ✅ Verwaltung `/verwaltung` (Dezember 2026) – siehe Abschnitt „Fahrzeuge pflegen“
 5. **Phase 5 – Recht:** Impressum (echte Daten), Datenschutz
 6. **Phase 6 – SEO/AEO/GEO:** Schema, FAQ, llms.txt, Sitemap, Search Console
 7. **Phase 7 – Test & Launch**
@@ -257,45 +258,37 @@ ku-le.cc/                      (= Repo = Webroot)
 
 ---
 
-## Fahrzeuge pflegen (Anleitung)
+## Fahrzeuge pflegen – Verwaltung `/verwaltung` (Dezember 2026)
 
-1. **Fotos** in einen neuen Ordner legen: `assets/img/fahrzeuge/<id>/` – z. B. `assets/img/fahrzeuge/vw-golf-7-2017/1.jpg`, `2.jpg` …
-   - `<id>` = nur Kleinbuchstaben, Zahlen, Bindestrich (wird zur Adresse `/fahrzeuge/vw-golf-7-2017`)
-   - Querformat, max. ca. 1600 px breit, JPG oder WebP (vorher verkleinern → Seite bleibt schnell)
-   - Das erste Foto ist das Titelbild
-2. **Eintrag** in `data/fahrzeuge.json` ergänzen (oben = erscheint zuerst):
-   ```json
-   {
-     "id": "vw-golf-7-2017",
-     "titel": "VW Golf 7 Variant 1.6 TDI",
-     "art": "auto",
-     "marke": "VW",
-     "modell": "Golf 7 Variant",
-     "preis": 11900,
-     "erstzulassung": "03/2017",
-     "km": 128500,
-     "kraftstoff": "Diesel",
-     "getriebe": "Schaltgetriebe",
-     "leistung_ps": 115,
-     "farbe": "Silber",
-     "pickerl_bis": "05/2027",
-     "status": "verfuegbar",
-     "beschreibung": "Erster Absatz.
+Fahrzeuge werden **direkt am Server** gepflegt: https://www.ku-le.cc/verwaltung (Handy oder PC).
+Kein Git, kein JSON von Hand.
 
-Zweiter Absatz.",
-     "ausstattung": ["Klimaautomatik", "Tempomat"],
-     "bilder": ["1.jpg", "2.jpg", "3.jpg"]
-   }
-   ```
-   - Pflicht: `id`, `titel`. Alles andere darf fehlen (wird dann nicht angezeigt).
-   - `art`: `auto`, `nutzfahrzeug`, `motorrad`, `landmaschine`, `sonstiges`
-   - `status`: `verfuegbar`, `reserviert` (Hinweis), `verkauft` (verschwindet aus der Liste, Link bleibt mit "verkauft"-Hinweis)
-   - `preis`: Zahl ohne Punkt, `null` = "Preis auf Anfrage". Landmaschinen: `betriebsstunden` statt `km`
-   - Zwischen Einträgen ein Komma, kein Komma nach dem letzten. JSON prüfen: https://jsonlint.com (oder VS Code zeigt Fehler rot)
-3. Lokal ansehen (`php -S localhost:8000 dev/router.php` → /fahrzeuge), dann commit + push + "Update from Remote".
-4. Verkauft? `"status": "verkauft"` setzen. Nach ein paar Wochen Eintrag + Fotoordner löschen.
+### Einmalig einrichten (Milos)
+1. Im Projektordner: `php dev/passwort.php` → Passwort eingeben (mind. 12 Zeichen).
+2. Die Ausgabe zwischen „Ab hier kopieren“ und „Bis hier“ am Server speichern als
+   **`/home/dimiogei/ku-le-verwaltung.php`** (cPanel → Dateimanager, eine Ebene ÜBER dem Website-Ordner,
+   gleich wie `ku-le-mail.php`). Nie ins Git!
+3. https://www.ku-le.cc/verwaltung öffnen → anmelden. Passwort Nikola persönlich geben (nicht per Mail/WhatsApp-Gruppe).
+4. Passwort ändern = Schritt 1–2 wiederholen → alle Geräte sind automatisch abgemeldet.
 
-**Später möglich:** kleine Admin-Seite (Fahrzeug per Formular anlegen, Fotos hochladen) – dann braucht es kein Git dafür.
+### So arbeitet Nikola
+- **Neues Fahrzeug** → Daten eintragen → Speichern → **Fotos hinzufügen** (mehrere auf einmal, werden im Handy
+  verkleinert) → Status auf **Verfügbar** stellen. Neue Fahrzeuge starten als **Entwurf** (nicht online).
+- Liste: Status direkt umstellen (Verfügbar / Reserviert / Verkauft / Entwurf), mit ↑ ↓ sortieren (oben = zuerst).
+- Fotos: erstes Foto = Titelbild, mit ← → sortieren, Mülleimer = löschen.
+- **Verkauft** → verschwindet aus der Liste, Link bleibt mit „verkauft“-Hinweis (für geteilte Links).
+  Erst nach ein paar Wochen **löschen** (löscht auch alle Fotos).
+
+### Technik / Sicherheit
+- Daten: `data/fahrzeuge.json` (gesperrt per .htaccess), Sicherungen: `data/backup/` (letzte 30 Speicherungen).
+- Fotos: `assets/img/fahrzeuge/<id>/` – je Foto groß (1600 px) + klein (`-640`, für Listen/Vorschau). In `assets/` wird nie PHP ausgeführt.
+- `data/*` und `assets/img/fahrzeuge/*` sind **nicht im Git** → „Update from Remote“ überschreibt nichts.
+  Gesichert werden sie über das Namecheap-Backup (bei Bedarf über cPanel → Backup herunterladen).
+- Anmeldung: signiertes Cookie (30 Tage, nur für `/verwaltung`), Schutz gegen fremde Formulare (CSRF),
+  max. 5 Fehlversuche pro IP in 15 Minuten, Seite ist `noindex`.
+  Das Cookie betrifft nur die Verwaltung, nicht die Besucher → Datenschutzerklärung („keine Cookies“) bleibt richtig.
+- Lokal (`php -S`): Passwort **`test`**, solange es keine Zugangsdatei gibt. Beispiel-Fahrzeuge (`dev/fahrzeuge.demo.json`)
+  erscheinen nur, solange lokal keine echten gespeichert sind.
 
 ---
 

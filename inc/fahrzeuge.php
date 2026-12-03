@@ -2,8 +2,9 @@
 /**
  * Fahrzeugbestand: liest data/fahrzeuge.json.
  *
- * Pflege: siehe Anleitung in TODO.md ("Fahrzeuge pflegen").
- * Fotos liegen in assets/img/fahrzeuge/<id>/ (z. B. 1.jpg, 2.jpg …).
+ * Pflege: über die Verwaltung unter /verwaltung (siehe inc/verwaltung.php).
+ * Fotos liegen in assets/img/fahrzeuge/<id>/ – je Foto groß + "-640" (klein für Listen).
+ * data/fahrzeuge.json und die Fotos sind NICHT im Git: sie entstehen am Server.
  */
 
 declare(strict_types=1);
@@ -21,6 +22,7 @@ const VEHICLE_STATUS = [
     'verfuegbar' => 'Verfügbar',
     'reserviert' => 'Reserviert',
     'verkauft'   => 'Verkauft',
+    'entwurf'    => 'Entwurf (nicht online)',
 ];
 
 /** Alle Fahrzeuge (Reihenfolge wie in der Datei = oben steht zuerst). */
@@ -55,15 +57,17 @@ function vehicles_all(): array
     return $cache;
 }
 
-/** Nur die Fahrzeuge, die in der Liste erscheinen (nicht verkauft). */
+/** Nur die Fahrzeuge, die in der Liste erscheinen (nicht verkauft, kein Entwurf). */
 function vehicles_listed(): array
 {
-    return array_filter(vehicles_all(), fn(array $v): bool => $v['status'] !== 'verkauft');
+    return array_filter(vehicles_all(), fn(array $v): bool => !in_array($v['status'], ['verkauft', 'entwurf'], true));
 }
 
+/** Für die öffentliche Detailseite: Entwürfe gibt es (noch) nicht → 404. */
 function vehicle_find(string $id): ?array
 {
-    return vehicles_all()[$id] ?? null;
+    $v = vehicles_all()[$id] ?? null;
+    return $v && $v['status'] !== 'entwurf' ? $v : null;
 }
 
 /** Fehlende Felder auffüllen, ungültige Einträge (ohne id/titel) verwerfen. */
@@ -104,7 +108,10 @@ function vehicle_url(array $v): string
     return '/fahrzeuge/' . $v['id'];
 }
 
-/** Bilder mit URL + Größe (für width/height → kein Springen beim Laden). */
+/**
+ * Bilder mit URL + Größe (für width/height → kein Springen beim Laden).
+ * thumb/srcset nutzen die kleine Version "<name>-640.webp", falls vorhanden.
+ */
 function vehicle_images(array $v): array
 {
     $root = dirname(__DIR__);
@@ -117,8 +124,21 @@ function vehicle_images(array $v): array
             continue;
         }
         $size = @getimagesize($root . $path) ?: [1200, 900];
+        $src = $path . '?v=' . filemtime($root . $path);
+
+        $smallPath = (string) preg_replace('/\.(webp|jpe?g)$/', '-640.$1', $path);
+        $thumb = $src;
+        $srcset = '';
+        if ($smallPath !== $path && is_file($root . $smallPath)) {
+            $thumb = $smallPath . '?v=' . filemtime($root . $smallPath);
+            $srcset = $thumb . ' 640w, ' . $src . ' ' . $size[0] . 'w';
+        }
+
         $images[] = [
-            'src'    => $path . '?v=' . filemtime($root . $path),
+            'name'   => $file,
+            'src'    => $src,
+            'thumb'  => $thumb,
+            'srcset' => $srcset,
             'abs'    => abs_url($path),
             'width'  => $size[0],
             'height' => $size[1],

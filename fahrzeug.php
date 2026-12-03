@@ -64,7 +64,7 @@ require __DIR__ . '/partials/head.php';
           <div class="gallery__track" data-gallery-track tabindex="0" aria-label="Fotos – mit den Pfeiltasten blättern">
 <?php foreach ($images as $i => $img): ?>
             <figure class="gallery__slide">
-              <img src="<?= e($img['src']) ?>" width="<?= $img['width'] ?>" height="<?= $img['height'] ?>"
+              <img src="<?= e($img['src']) ?>"<?php if ($img['srcset']): ?> srcset="<?= e($img['srcset']) ?>" sizes="(min-width: 960px) 760px, 100vw"<?php endif; ?> width="<?= $img['width'] ?>" height="<?= $img['height'] ?>"
                    alt="<?= e($v['titel']) ?> – Foto <?= $i + 1 ?>"<?= $i === 0 ? ' fetchpriority="high"' : ' loading="lazy"' ?> decoding="async">
             </figure>
 <?php endforeach; ?>
@@ -81,7 +81,7 @@ require __DIR__ . '/partials/head.php';
 <?php if (count($images) > 1): ?>
         <div class="gallery__thumbs" data-gallery-thumbs hidden>
 <?php foreach ($images as $i => $img): ?>
-          <button type="button" aria-label="Foto <?= $i + 1 ?> anzeigen"><img src="<?= e($img['src']) ?>" alt="" loading="lazy" width="<?= $img['width'] ?>" height="<?= $img['height'] ?>"></button>
+          <button type="button" aria-label="Foto <?= $i + 1 ?> anzeigen"><img src="<?= e($img['thumb']) ?>" alt="" loading="lazy" width="<?= $img['width'] ?>" height="<?= $img['height'] ?>"></button>
 <?php endforeach; ?>
         </div>
 <?php endif; ?>

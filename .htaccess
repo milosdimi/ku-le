@@ -15,6 +15,8 @@ RewriteRule ^(inc|partials|dev|data)(/|$) - [F,L]
 RewriteRule (^|/)\.(?!well-known/) - [F,L]
 RewriteRule \.(md|log|yml|yaml|lock|sh|bak)$ - [F,L]
 RewriteRule ^(composer\.(json|lock)|package(-lock)?\.json)$ - [F,L]
+# In assets/ (z. B. hochgeladene Fahrzeugfotos) wird nie PHP ausgeführt
+RewriteRule ^assets/.*\.(php\d?|phtml|phar)$ - [F,L,NC]
 
 # ---------- 2. Nur EINE Adresse: https://www.ku-le.cc ----------
 # Leitet ku-le.cc ohne www, http:// und jeden anderen Hostnamen (z. B. automatische cPanel-Aliase) dauerhaft um.

@@ -15,7 +15,7 @@ $facts = array_slice(array_filter([
             <a class="vehicle-card__link" href="<?= e(vehicle_url($v)) ?>">
               <div class="vehicle-card__media">
 <?php if ($cover): ?>
-                <img src="<?= e($cover['src']) ?>" width="<?= $cover['width'] ?>" height="<?= $cover['height'] ?>" alt="<?= e($v['titel']) ?>" loading="lazy" decoding="async">
+                <img src="<?= e($cover['thumb']) ?>"<?php if ($cover['srcset']): ?> srcset="<?= e($cover['srcset']) ?>" sizes="(min-width: 1180px) 370px, (min-width: 640px) 50vw, 100vw"<?php endif; ?> width="<?= $cover['width'] ?>" height="<?= $cover['height'] ?>" alt="<?= e($v['titel']) ?>" loading="lazy" decoding="async">
 <?php else: ?>
                 <span class="vehicle-card__placeholder"><?= icon(VEHICLE_TYPES[$v['art']][1]) ?></span>
 <?php endif; ?>

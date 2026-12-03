@@ -11,3 +11,13 @@ ku-le-mail.php
 
 # Original-Videos/-Fotos (groß, nur lokal – verkleinerte Versionen kommen nach assets/)
 _roh/
+
+# Fahrzeuge + Fotos werden am Server über /verwaltung gepflegt – NICHT ins Git,
+# sonst würde "Update from Remote" sie überschreiben
+/data/*
+!/data/.gitkeep
+/assets/img/fahrzeuge/*
+!/assets/img/fahrzeuge/.gitkeep
+
+# Zugangsdaten Verwaltung (liegen am Server außerhalb des Webordners)
+ku-le-verwaltung.php
