@@ -45,6 +45,8 @@ $faqSchema = [
     ], $faq),
 ];
 
+// Optionales Hero-Video: einfach assets/video/hero.mp4 ablegen (wird nur am Desktop geladen)
+$heroVideo = is_file(__DIR__ . '/assets/video/hero.mp4') ? asset('video/hero.mp4') : '';
 $heroSrcset = '/assets/img/hero/home-640.webp 640w, /assets/img/hero/home-1024.webp 1024w, /assets/img/hero/home-1280.webp 1280w';
 
 $page = [
@@ -62,19 +64,29 @@ require __DIR__ . '/partials/head.php';
 <main id="inhalt" tabindex="-1">
 
   <!-- ===== Hero ===== -->
-  <section class="hero">
+  <section class="hero hero--home" data-hero<?= $heroVideo ? ' data-video="' . e($heroVideo) . '"' : '' ?>>
     <img class="hero__img hero__img--home" src="/assets/img/hero/home-1280.webp" srcset="<?= e($heroSrcset) ?>" sizes="100vw"
-         width="1280" height="853" alt="" fetchpriority="high">
-    <div class="container">
+         width="1280" height="853" alt="" fetchpriority="high" data-hero-img>
+    <div class="hero__fx" aria-hidden="true">
+      <span class="hero__glow hero__glow--1"></span>
+      <span class="hero__glow hero__glow--2"></span>
+      <span class="hero__grid"></span>
+      <span class="hero__spot"></span>
+    </div>
+
+    <div class="container hero__inner">
       <div class="hero__content">
-        <span class="eyebrow">Autohändler in Kufstein · Tirol</span>
-        <h1>Ankauf &amp; Verkauf von <span>Fahrzeugen aller Art</span></h1>
+        <span class="eyebrow eyebrow--live"><span class="pulse"></span> Autohändler in Kufstein · Tirol</span>
+        <h1>
+          Ankauf &amp; Verkauf von
+          <span class="hero__rotator" data-rotator data-words="Autos|Motorrädern|Landmaschinen|Nutzfahrzeugen|Unfallautos|Fahrzeugen aller Art" aria-hidden="true">Fahrzeugen aller Art</span><span class="visually-hidden">Fahrzeugen aller Art</span>
+        </h1>
         <p class="hero__lead">
           Sie möchten Ihr Auto, Motorrad oder Ihre Landmaschine verkaufen? Wir machen Ihnen ein faires Angebot –
           schnell, unkompliziert und in jedem Zustand.
         </p>
         <div class="btn-row">
-          <a class="btn btn--primary" href="/ankauf"><?= icon('car') ?> Jetzt Fahrzeug verkaufen</a>
+          <a class="btn btn--primary btn--glow" href="/ankauf"><?= icon('car') ?> Jetzt Fahrzeug verkaufen</a>
           <a class="btn btn--whatsapp" href="<?= e(whatsapp_url('Hallo Ku-Le Cars, ich möchte mein Fahrzeug verkaufen.')) ?>" target="_blank" rel="noopener"><?= icon('whatsapp') ?> WhatsApp</a>
         </div>
         <ul class="hero__facts">
@@ -83,8 +95,32 @@ require __DIR__ . '/partials/head.php';
           <li><?= icon('check') ?> Kostenlose Abholung in ganz Österreich</li>
         </ul>
       </div>
+
+      <!-- Schnellstart: direkt in den Ankauf-Funnel (nur Desktop) -->
+      <div class="hero__quick">
+        <p class="hero__quick-title">Was möchten Sie verkaufen?</p>
+        <div class="hero__quick-grid">
+<?php foreach (['auto' => ['Auto', 'car'], 'nutzfahrzeug' => ['Nutzfahrzeug', 'truck'], 'motorrad' => ['Motorrad', 'scooter'], 'landmaschine' => ['Landmaschine', 'tractor']] as $art => [$label, $iconName]): ?>
+          <a href="/ankauf?art=<?= e($art) ?>"><?= icon($iconName) ?><span><?= e($label) ?></span></a>
+<?php endforeach; ?>
+        </div>
+        <p class="hero__quick-note"><?= icon('shield') ?> In 1 Minute zum unverbindlichen Angebot</p>
+      </div>
     </div>
+
+    <a class="hero__scroll" href="#leistungen" aria-label="Nach unten scrollen"><span></span></a>
   </section>
+
+  <!-- Laufband -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+<?php for ($k = 0; $k < 2; $k++): ?>
+      <span><?= icon('car') ?> Autos</span><span><?= icon('truck') ?> Nutzfahrzeuge</span><span><?= icon('scooter') ?> Mopeds &amp; Motorräder</span>
+      <span><?= icon('tractor') ?> Landmaschinen</span><span><?= icon('cone') ?> Unfallfahrzeuge</span><span><?= icon('ev') ?> E-Autos</span>
+      <span><?= icon('check') ?> Mit oder ohne Pickerl</span><span><?= icon('truck') ?> Kostenlose Abholung</span>
+<?php endfor; ?>
+    </div>
+  </div>
 
   <!-- ===== Leistungen: Ankauf & Verkauf ===== -->
   <section class="section" id="leistungen">

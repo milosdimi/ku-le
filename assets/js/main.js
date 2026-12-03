@@ -1,12 +1,13 @@
 /**
  * Ku-Le Cars – Haupt-Script (kein Framework).
  * 1. Mobile Navigation   2. Header beim Scrollen   3. Nach-oben-Button
- * 4. Einblend-Animation  5. Formular-Versand
+ * 4. Einblend-Animation  5. Formular-Versand  6. Hero-Effekte
  */
 document.addEventListener("DOMContentLoaded", () => {
   initNavigation();
   initHeaderAndTopButton();
   initReveal();
+  initHero();
   document.querySelectorAll("form[data-ajax]").forEach(initForm);
 });
 
@@ -128,4 +129,70 @@ function initForm(form) {
     button.disabled = false;
     button.innerHTML = buttonText;
   });
+}
+
+/* ---------- 6. Hero: Parallax, Maus-Licht, wechselndes Wort, optionales Video ---------- */
+function initHero() {
+  const hero = document.querySelector("[data-hero]");
+  if (!hero) return;
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const img = hero.querySelector("[data-hero-img]");
+
+  // Wechselndes Wort ("Autos" → "Motorrädern" → …)
+  const rotator = hero.querySelector("[data-rotator]");
+  if (rotator && !calm) {
+    const words = rotator.dataset.words.split("|");
+    let index = words.length - 1; // startet mit dem Wort, das schon dasteht
+    setInterval(() => {
+      if (document.hidden) return;
+      index = (index + 1) % words.length;
+      rotator.classList.add("is-out");
+      setTimeout(() => {
+        rotator.textContent = words[index];
+        rotator.classList.replace("is-out", "is-in");
+        rotator.getBoundingClientRect(); // Startposition übernehmen
+        rotator.classList.remove("is-in");
+      }, 350);
+    }, 2600);
+  }
+
+  if (calm) return;
+
+  // Parallax: Bild scrollt langsamer als die Seite
+  let ticking = false;
+  const media = () => hero.querySelectorAll(".hero__img");
+  window.addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const y = Math.min(window.scrollY, hero.offsetHeight);
+      media().forEach((el) => (el.style.translate = `0 ${y * 0.3}px`));
+      ticking = false;
+    });
+  }, { passive: true });
+
+  // Licht folgt der Maus (nur mit Maus, nicht am Handy)
+  if (window.matchMedia("(pointer: fine)").matches) {
+    hero.addEventListener("pointermove", (event) => {
+      const rect = hero.getBoundingClientRect();
+      hero.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+      hero.style.setProperty("--my", `${event.clientY - rect.top}px`);
+      hero.classList.add("is-pointer");
+    });
+    hero.addEventListener("pointerleave", () => hero.classList.remove("is-pointer"));
+  }
+
+  // Video nur am Desktop und nicht im Datensparmodus laden
+  const src = hero.dataset.video;
+  const saveData = navigator.connection && navigator.connection.saveData;
+  if (src && img && !saveData && window.matchMedia("(min-width: 768px)").matches) {
+    const video = document.createElement("video");
+    Object.assign(video, { muted: true, loop: true, playsInline: true, autoplay: true, preload: "auto" });
+    video.className = "hero__img hero__video";
+    video.setAttribute("aria-hidden", "true");
+    video.src = src;
+    video.addEventListener("playing", () => video.classList.add("is-playing"), { once: true });
+    img.after(video);
+    video.play().catch(() => video.remove());
+  }
 }
