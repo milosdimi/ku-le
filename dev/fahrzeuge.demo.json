@@ -1,0 +1,48 @@
+[
+  {
+    "id": "demo-vw-golf-7-variant",
+    "titel": "VW Golf 7 Variant 1.6 TDI",
+    "art": "auto",
+    "marke": "VW",
+    "modell": "Golf 7 Variant",
+    "preis": 11900,
+    "erstzulassung": "03/2017",
+    "km": 128500,
+    "kraftstoff": "Diesel",
+    "getriebe": "Schaltgetriebe",
+    "leistung_ps": 115,
+    "farbe": "Silber",
+    "pickerl_bis": "05/2027",
+    "beschreibung": "NUR LOKALES BEISPIEL – erscheint nicht auf der Website.\n\nGepflegter Kombi aus zweiter Hand, Service neu.",
+    "ausstattung": ["Klimaautomatik", "Tempomat", "Einparkhilfe hinten", "Sitzheizung", "Anhängerkupplung"],
+    "bilder": ["/assets/img/hero/fahrzeuge-1280.webp", "/assets/img/hero/home-1280.webp", "/assets/img/hero/ankauf-1280.webp"]
+  },
+  {
+    "id": "demo-steyr-traktor",
+    "titel": "Steyr 8075 Traktor",
+    "art": "landmaschine",
+    "marke": "Steyr",
+    "preis": 14500,
+    "erstzulassung": "1989",
+    "betriebsstunden": 6200,
+    "kraftstoff": "Diesel",
+    "status": "reserviert",
+    "beschreibung": "NUR LOKALES BEISPIEL – erscheint nicht auf der Website."
+  },
+  {
+    "id": "demo-ktm-duke",
+    "titel": "KTM 390 Duke",
+    "art": "motorrad",
+    "preis": null,
+    "erstzulassung": "06/2020",
+    "km": 14200,
+    "kraftstoff": "Benzin",
+    "bilder": ["/assets/img/hero/home-1280.webp"]
+  },
+  {
+    "id": "demo-verkauft",
+    "titel": "Opel Astra (verkauft)",
+    "status": "verkauft",
+    "preis": 4900
+  }
+]

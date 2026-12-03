@@ -3,6 +3,7 @@
 
 $navItems = [
     'home'    => ['label' => 'Start',   'href' => '/'],
+    'fahrzeuge' => ['label' => 'Fahrzeuge', 'href' => '/fahrzeuge'],
     'ankauf'  => ['label' => 'Auto verkaufen', 'href' => '/ankauf'],
     'kontakt' => ['label' => 'Kontakt', 'href' => '/#kontakt'],
 ];

@@ -3,8 +3,11 @@ require __DIR__ . '/inc/init.php';
 
 $funnel = require __DIR__ . '/inc/funnel.php';
 
-// Vorauswahl per Link, z. B. /ankauf?art=landmaschine (von der Startseite)
-$preselect = ['fahrzeugart' => (string) ($_GET['art'] ?? '')];
+// Vorauswahl per Link (von der Startseite), z. B. /ankauf?art=landmaschine oder /ankauf?zustand=unfall
+$preselect = [
+    'fahrzeugart' => (string) ($_GET['art'] ?? ''),
+    'zustand'     => (string) ($_GET['zustand'] ?? ''),
+];
 
 $heroSrcset = '/assets/img/hero/ankauf-640.webp 640w, /assets/img/hero/ankauf-1024.webp 1024w, /assets/img/hero/ankauf-1280.webp 1280w';
 

@@ -243,7 +243,56 @@ ku-le.cc/                      (= Repo = Webroot)
    - Fortschrittsbalken, Zurück/Weiter, Auswahl bleibt bei Reload (sessionStorage; Fotos müssen neu gewählt werden → Hinweis)
    - Ohne JavaScript: alle Schritte untereinander als normales Formular
    - Offen: Startseiten-Kacheln auf `/ankauf?art=…` verlinken; auf dem Server `upload_max_filesize`/`post_max_size` prüfen (≥ 20 MB)
-4. **Phase 4 – Fahrzeugbestand:** JSON + `/fahrzeuge`
+4. **Phase 4 – Fahrzeugbestand** ✅ erledigt (Dezember 2026)
+   - `/fahrzeuge` (Liste mit Filter nach Art), `/fahrzeuge/<id>` (Detail mit Fotogalerie, Eckdaten, Anrufen/WhatsApp/E-Mail)
+   - Daten in `data/fahrzeuge.json` (gesperrt per .htaccess), Fotos in `assets/img/fahrzeuge/<id>/`
+   - Schema.org `Car`/`Vehicle` mit Angebot, `/sitemap.xml` wird automatisch erzeugt (sitemap.php)
+   - Startseite: "Aktuelle Fahrzeuge" (nur wenn welche eingetragen sind), Karten "Was wir ankaufen" verlinken auf den Funnel
+   - Leer = freundlicher Hinweis + "Suchwunsch per WhatsApp"
+   - Lokal (php -S) erscheinen Beispiel-Fahrzeuge aus `dev/fahrzeuge.demo.json`, solange die echte Liste leer ist
 5. **Phase 5 – Recht:** Impressum (echte Daten), Datenschutz
 6. **Phase 6 – SEO/AEO/GEO:** Schema, FAQ, llms.txt, Sitemap, Search Console
 7. **Phase 7 – Test & Launch**
+
+
+---
+
+## Fahrzeuge pflegen (Anleitung)
+
+1. **Fotos** in einen neuen Ordner legen: `assets/img/fahrzeuge/<id>/` – z. B. `assets/img/fahrzeuge/vw-golf-7-2017/1.jpg`, `2.jpg` …
+   - `<id>` = nur Kleinbuchstaben, Zahlen, Bindestrich (wird zur Adresse `/fahrzeuge/vw-golf-7-2017`)
+   - Querformat, max. ca. 1600 px breit, JPG oder WebP (vorher verkleinern → Seite bleibt schnell)
+   - Das erste Foto ist das Titelbild
+2. **Eintrag** in `data/fahrzeuge.json` ergänzen (oben = erscheint zuerst):
+   ```json
+   {
+     "id": "vw-golf-7-2017",
+     "titel": "VW Golf 7 Variant 1.6 TDI",
+     "art": "auto",
+     "marke": "VW",
+     "modell": "Golf 7 Variant",
+     "preis": 11900,
+     "erstzulassung": "03/2017",
+     "km": 128500,
+     "kraftstoff": "Diesel",
+     "getriebe": "Schaltgetriebe",
+     "leistung_ps": 115,
+     "farbe": "Silber",
+     "pickerl_bis": "05/2027",
+     "status": "verfuegbar",
+     "beschreibung": "Erster Absatz.
+
+Zweiter Absatz.",
+     "ausstattung": ["Klimaautomatik", "Tempomat"],
+     "bilder": ["1.jpg", "2.jpg", "3.jpg"]
+   }
+   ```
+   - Pflicht: `id`, `titel`. Alles andere darf fehlen (wird dann nicht angezeigt).
+   - `art`: `auto`, `nutzfahrzeug`, `motorrad`, `landmaschine`, `sonstiges`
+   - `status`: `verfuegbar`, `reserviert` (Hinweis), `verkauft` (verschwindet aus der Liste, Link bleibt mit "verkauft"-Hinweis)
+   - `preis`: Zahl ohne Punkt, `null` = "Preis auf Anfrage". Landmaschinen: `betriebsstunden` statt `km`
+   - Zwischen Einträgen ein Komma, kein Komma nach dem letzten. JSON prüfen: https://jsonlint.com (oder VS Code zeigt Fehler rot)
+3. Lokal ansehen (`php -S localhost:8000 dev/router.php` → /fahrzeuge), dann commit + push + "Update from Remote".
+4. Verkauft? `"status": "verkauft"` setzen. Nach ein paar Wochen Eintrag + Fotoordner löschen.
+
+**Später möglich:** kleine Admin-Seite (Fahrzeug per Formular anlegen, Fotos hochladen) – dann braucht es kein Git dafür.

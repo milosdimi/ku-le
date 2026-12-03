@@ -11,7 +11,7 @@ ErrorDocument 404 /404.php
 RewriteEngine On
 
 # ---------- 1. Interne Dateien & Ordner sperren (→ 403) ----------
-RewriteRule ^(inc|partials|dev)(/|$) - [F,L]
+RewriteRule ^(inc|partials|dev|data)(/|$) - [F,L]
 RewriteRule (^|/)\.(?!well-known/) - [F,L]
 RewriteRule \.(md|log|yml|yaml|lock|sh|bak)$ - [F,L]
 RewriteRule ^(composer\.(json|lock)|package(-lock)?\.json)$ - [F,L]
@@ -36,12 +36,18 @@ RewriteRule ^img/ / [R=301,L]
 RewriteCond %{THE_REQUEST} \s/+(index)\.php[\s?] [NC]
 RewriteRule ^ / [R=301,L]
 RewriteCond %{THE_REQUEST} \s/+([a-z0-9-]+)\.php[\s?] [NC]
-RewriteCond %1 !^send$
+RewriteCond %1 !^(send|sitemap)$
 RewriteRule ^ /%1 [R=301,L]
 
 # Abschließenden Slash entfernen: /ankauf/ → /ankauf
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+# Fahrzeug-Detailseite: /fahrzeuge/vw-golf-2016 → fahrzeug.php?id=vw-golf-2016
+RewriteRule ^fahrzeuge/([a-z0-9-]+)$ fahrzeug.php?id=$1 [L,QSA]
+
+# Sitemap wird automatisch erzeugt (inkl. Fahrzeuge)
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
 
 # /seite → seite.php (intern, ohne Weiterleitung)
 RewriteCond %{REQUEST_FILENAME} !-f

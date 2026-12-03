@@ -9,7 +9,7 @@ $root = dirname(__DIR__);
 $path = rawurldecode(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?? '/');
 
 // Interne Ordner wie am Server sperren
-if (preg_match('#^/(inc|partials|dev)(/|$)|/\.#', $path)) {
+if (preg_match('#^/(inc|partials|dev|data)(/|$)|/\.#', $path)) {
     http_response_code(403);
     exit('403 – gesperrt (wie am Server)');
 }
@@ -21,6 +21,17 @@ if ($path !== '/' && is_file($root . $path)) {
         return true;
     }
     return false;
+}
+
+// Fahrzeug-Detailseite + Sitemap (wie .htaccess)
+if (preg_match('#^/fahrzeuge/([a-z0-9-]+)$#', $path, $m)) {
+    $_GET['id'] = $m[1];
+    require "$root/fahrzeug.php";
+    return true;
+}
+if ($path === '/sitemap.xml') {
+    require "$root/sitemap.php";
+    return true;
 }
 
 // Saubere URLs: /ankauf → ankauf.php

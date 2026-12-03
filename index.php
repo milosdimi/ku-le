@@ -1,5 +1,8 @@
 <?php
 require __DIR__ . '/inc/init.php';
+require __DIR__ . '/inc/fahrzeuge.php';
+
+$latestVehicles = array_slice(vehicles_listed(), 0, 3);
 
 /* ---------- Inhalte, die mehrfach verwendet werden ---------- */
 
@@ -111,18 +114,36 @@ require __DIR__ . '/partials/head.php';
         <article class="service service--light" data-reveal>
           <span class="eyebrow">Verkauf</span>
           <h3>Fahrzeug kaufen</h3>
-          <p>Sie suchen ein Auto, Motorrad oder eine Landmaschine? Fragen Sie nach unserem aktuellen Bestand.</p>
+          <p>Sie suchen ein Auto, Motorrad oder eine Landmaschine? Sehen Sie sich unseren aktuellen Bestand an.</p>
           <ul class="check-list">
             <li><?= icon('check') ?> Autos &amp; Nutzfahrzeuge</li>
             <li><?= icon('check') ?> Mopeds &amp; Motorräder</li>
             <li><?= icon('check') ?> Landmaschinen</li>
           </ul>
-          <a class="btn btn--primary" href="<?= e(whatsapp_url('Hallo Ku-Le Cars, welche Fahrzeuge haben Sie aktuell zum Verkauf?')) ?>" target="_blank" rel="noopener">Bestand anfragen <?= icon('arrow-right') ?></a>
+          <a class="btn btn--primary" href="/fahrzeuge">Zum Fahrzeugbestand <?= icon('arrow-right') ?></a>
         </article>
       </div>
     </div>
   </section>
 
+<?php if ($latestVehicles): ?>
+  <!-- ===== Aktuelle Fahrzeuge (nur wenn welche eingetragen sind) ===== -->
+  <section class="section" id="fahrzeuge">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Fahrzeugverkauf</span>
+        <h2>Aktuelle Fahrzeuge</h2>
+      </div>
+      <div class="vehicle-grid">
+<?php foreach ($latestVehicles as $v): ?>
+<?php require __DIR__ . '/partials/fahrzeug-karte.php'; ?>
+<?php endforeach; ?>
+      </div>
+      <p class="text-center mt-2"><a class="btn btn--primary" href="/fahrzeuge">Alle Fahrzeuge ansehen <?= icon('arrow-right') ?></a></p>
+    </div>
+  </section>
+
+<?php endif; ?>
   <!-- ===== Fahrzeugarten ===== -->
   <section class="section section--soft" id="fahrzeugarten">
     <div class="container">
@@ -133,36 +154,42 @@ require __DIR__ . '/partials/head.php';
       </div>
 
       <div class="grid grid--3">
-        <div class="card" data-reveal>
+        <a class="card card--link" href="/ankauf?art=auto" data-reveal>
           <div class="card__icon"><?= icon('car') ?></div>
           <h3>Pkw &amp; Kombis</h3>
           <p>Kleinwagen, Limousinen, SUVs – auch mit hohem Kilometerstand.</p>
-        </div>
-        <div class="card" data-reveal>
+          <span class="card__more">Angebot anfragen <?= icon('arrow-right') ?></span>
+        </a>
+        <a class="card card--link" href="/ankauf?art=nutzfahrzeug" data-reveal>
           <div class="card__icon"><?= icon('truck') ?></div>
           <h3>Nutzfahrzeuge</h3>
           <p>Transporter, Kastenwagen und Pritschen für Gewerbe und Handwerk.</p>
-        </div>
-        <div class="card" data-reveal>
+          <span class="card__more">Angebot anfragen <?= icon('arrow-right') ?></span>
+        </a>
+        <a class="card card--link" href="/ankauf?art=motorrad" data-reveal>
           <div class="card__icon"><?= icon('scooter') ?></div>
           <h3>Mopeds &amp; Motorräder</h3>
           <p>Vom Roller bis zum Motorrad – fahrbereit oder reparaturbedürftig.</p>
-        </div>
-        <div class="card" data-reveal>
+          <span class="card__more">Angebot anfragen <?= icon('arrow-right') ?></span>
+        </a>
+        <a class="card card--link" href="/ankauf?art=landmaschine" data-reveal>
           <div class="card__icon"><?= icon('tractor') ?></div>
           <h3>Landmaschinen</h3>
           <p>Traktoren und landwirtschaftliche Maschinen aus ganz Österreich.</p>
-        </div>
-        <div class="card" data-reveal>
+          <span class="card__more">Angebot anfragen <?= icon('arrow-right') ?></span>
+        </a>
+        <a class="card card--link" href="/ankauf?zustand=unfall" data-reveal>
           <div class="card__icon"><?= icon('cone') ?></div>
           <h3>Unfallfahrzeuge</h3>
           <p>Mit Unfallschaden oder Defekt – mit oder ohne Pickerl.</p>
-        </div>
-        <div class="card" data-reveal>
+          <span class="card__more">Angebot anfragen <?= icon('arrow-right') ?></span>
+        </a>
+        <a class="card card--link" href="/ankauf?art=auto" data-reveal>
           <div class="card__icon"><?= icon('ev') ?></div>
           <h3>E-Autos</h3>
           <p>Auch Elektrofahrzeuge kaufen wir an.</p>
-        </div>
+          <span class="card__more">Angebot anfragen <?= icon('arrow-right') ?></span>
+        </a>
       </div>
     </div>
   </section>

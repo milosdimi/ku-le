@@ -12,12 +12,13 @@
 ## Leistungen
 
 - Fahrzeugankauf: Pkw, Nutzfahrzeuge, Mopeds, Motorräder, Landmaschinen, Unfallfahrzeuge, E-Autos
-- Fahrzeugverkauf: Gebrauchtfahrzeuge aller Art, aktueller Bestand auf Anfrage
+- Fahrzeugverkauf: Gebrauchtfahrzeuge aller Art, aktueller Bestand unter https://www.ku-le.cc/fahrzeuge
 - Kostenlose Abholung in ganz Österreich
 - Angebot per Online-Formular, WhatsApp (mit Fotos) oder Telefon
 
 ## Seiten
 
 - [Startseite](https://www.ku-le.cc/): Überblick, Ablauf, häufige Fragen, Kontakt
+- [Fahrzeuge](https://www.ku-le.cc/fahrzeuge): aktueller Verkaufsbestand mit Preisen und Fotos
 - [Auto verkaufen](https://www.ku-le.cc/ankauf): Ankauf-Formular für ein unverbindliches Angebot
 - [Impressum](https://www.ku-le.cc/impressum)

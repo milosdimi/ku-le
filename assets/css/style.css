@@ -201,6 +201,15 @@ ul { padding-left: 1.2em; }
 .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
 .card h3 { margin-bottom: .4em; }
 .card p { color: var(--c-text-muted); margin: 0; }
+.card--link { display: flex; flex-direction: column; color: inherit; text-decoration: none; }
+.card--link:hover h3, .card--link:focus-visible h3 { color: var(--c-blue-500); }
+.card__more {
+  display: inline-flex; align-items: center; gap: .4rem;
+  margin-top: auto; padding-top: 1rem;
+  color: var(--c-blue-500); font-weight: 600; font-size: .95rem;
+}
+.card__more svg { transition: transform .2s var(--ease); }
+.card--link:hover .card__more svg { transform: translateX(4px); }
 
 .card__icon {
   display: grid;
@@ -967,3 +976,119 @@ ul { padding-left: 1.2em; }
   cursor: pointer;
 }
 .form-status.is-info { background: var(--c-blue-100); color: var(--c-navy-700); }
+
+/* =========================================================
+   Fahrzeugbestand (/fahrzeuge, /fahrzeuge/<id>)
+   ========================================================= */
+.filter { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 2rem; }
+.filter__item {
+  display: inline-flex; align-items: center; gap: .45rem;
+  padding: .55rem 1rem; border-radius: 999px;
+  background: var(--c-bg); border: 1px solid var(--c-border);
+  color: var(--c-text); font-weight: 600; font-size: .95rem; text-decoration: none;
+}
+.filter__item span { color: var(--c-text-muted); font-weight: 400; }
+.filter__item:hover { border-color: var(--c-blue-500); }
+.filter__item[aria-current="page"] { background: var(--c-blue-500); border-color: var(--c-blue-500); color: #fff; }
+.filter__item[aria-current="page"] span { color: rgba(255, 255, 255, .8); }
+
+.vehicle-grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.vehicle-card {
+  background: var(--c-bg); border: 1px solid var(--c-border); border-radius: var(--radius);
+  box-shadow: var(--shadow); overflow: hidden;
+  transition: transform .25s var(--ease), box-shadow .25s;
+}
+.vehicle-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.vehicle-card__link { display: flex; flex-direction: column; height: 100%; color: inherit; text-decoration: none; }
+.vehicle-card__media { position: relative; aspect-ratio: 4 / 3; background: var(--c-blue-100); }
+.vehicle-card__media img { width: 100%; height: 100%; object-fit: cover; }
+.vehicle-card__placeholder { display: grid; place-items: center; height: 100%; font-size: 3rem; color: var(--c-blue-500); }
+.vehicle-card__body { display: flex; flex-direction: column; flex: 1; padding: 1.25rem 1.4rem 1.4rem; }
+.vehicle-card__body h3 { font-size: 1.15rem; margin-bottom: .35em; }
+.vehicle-card__link:hover h3 { color: var(--c-blue-500); }
+.vehicle-card__facts { color: var(--c-text-muted); font-size: .95rem; margin: 0 0 1rem; }
+.vehicle-card__price { margin: auto 0 0; font-size: 1.3rem; font-weight: 700; color: var(--c-navy-700); }
+
+.vehicle-badge {
+  position: absolute; top: .8rem; left: .8rem; z-index: 2;
+  padding: .3rem .75rem; border-radius: 999px;
+  font-size: .85rem; font-weight: 700; color: #fff; background: var(--c-navy-700);
+}
+.vehicle-badge--reserviert { background: #b86e00; }
+.vehicle-badge--verkauft { background: #8a1c1c; }
+
+.empty-state { max-width: 640px; margin: 0 auto; text-align: center; }
+.empty-state p { color: var(--c-text-muted); margin-bottom: 1.5rem; }
+
+/* Detailseite */
+.vehicle-head {
+  padding: calc(var(--header-h) + 1.25rem) 0 1.25rem;
+  background: var(--c-navy-800);
+  color: var(--c-text-invert-muted);
+}
+.breadcrumb { font-size: .9rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+.breadcrumb a { color: var(--c-text-invert); }
+.section--tight { padding-block: 2.5rem; }
+
+.vehicle-detail { display: grid; gap: 2rem; align-items: start; }
+/* Handy: Fotos → Preis/Kontakt → Beschreibung. Desktop: Kasten rechts daneben (mitlaufend). */
+@media (min-width: 960px) {
+  .vehicle-detail {
+    grid-template-columns: minmax(0, 1fr) 380px;
+    grid-template-areas: "gallery side" "info side";
+    column-gap: 3rem;
+  }
+  .vehicle-detail__gallery { grid-area: gallery; }
+  .vehicle-detail__info { grid-area: info; }
+  .vehicle-detail__side { grid-area: side; position: sticky; top: calc(var(--header-h) + 1.5rem); }
+}
+.vehicle-detail__info > h2 { font-size: 1.4rem; margin-top: 2rem; }
+.vehicle-detail__info > h2:first-child { margin-top: 0; }
+
+.gallery { position: relative; border-radius: var(--radius); overflow: hidden; background: var(--c-navy-800); }
+.gallery__track {
+  display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+}
+.gallery__track::-webkit-scrollbar { display: none; }
+.gallery__track:focus-visible { outline: 3px solid var(--c-blue-400); outline-offset: -3px; }
+.gallery__slide { flex: 0 0 100%; margin: 0; scroll-snap-align: start; aspect-ratio: 4 / 3; }
+.gallery__slide img { width: 100%; height: 100%; object-fit: contain; }
+.gallery__btn {
+  position: absolute; top: 50%; translate: 0 -50%;
+  display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
+  border: 0; border-radius: 50%; background: rgba(255, 255, 255, .9); color: var(--c-navy-800);
+  font-size: 1.2rem; cursor: pointer; box-shadow: var(--shadow);
+}
+.gallery__btn:hover { background: #fff; }
+.gallery__btn--prev { left: .8rem; }
+.gallery__btn--next { right: .8rem; }
+.gallery__count {
+  position: absolute; right: .8rem; bottom: .8rem; margin: 0;
+  padding: .25rem .7rem; border-radius: 999px; background: rgba(7, 19, 31, .7); color: #fff; font-size: .85rem;
+}
+.gallery__thumbs { display: flex; gap: .5rem; margin-top: .6rem; overflow-x: auto; padding-bottom: .3rem; }
+.gallery__thumbs button {
+  flex: 0 0 88px; aspect-ratio: 4 / 3; padding: 0; border: 2px solid transparent; border-radius: 8px;
+  overflow: hidden; background: none; cursor: pointer; opacity: .65;
+}
+.gallery__thumbs button[aria-current="true"] { border-color: var(--c-blue-500); opacity: 1; }
+.gallery__thumbs img { width: 100%; height: 100%; object-fit: cover; }
+
+.vehicle-box {
+  background: var(--c-bg); border: 1px solid var(--c-border); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 1.75rem;
+}
+.vehicle-box h1 { font-size: clamp(1.5rem, 3vw, 1.9rem); margin: .2em 0 .3em; }
+.vehicle-box__price { font-size: 1.8rem; font-weight: 700; color: var(--c-navy-700); margin: 0; }
+.vehicle-box__note { display: flex; gap: .5rem; align-items: center; color: var(--c-text-muted); font-size: .92rem; margin: .4rem 0 0; }
+.vehicle-box__cta { display: grid; gap: .6rem; margin-top: 1.5rem; }
+.vehicle-box .form-status { margin: 1.5rem 0 1rem; }
+
+.facts { margin: 1.5rem 0 0; border-top: 1px solid var(--c-border); }
+.facts div { display: flex; justify-content: space-between; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid var(--c-border); }
+.facts dt { color: var(--c-text-muted); }
+.facts dd { margin: 0; font-weight: 600; text-align: right; }
+
+.check-list--cols { grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
+.check-list--cols .icon { color: var(--c-blue-500); }
+.vehicle-badge--inline { position: static; display: inline-block; margin-left: .5rem; vertical-align: middle; }

@@ -111,6 +111,14 @@
     return true;
   }
 
+  // Nächster noch offener Schritt (überspringt z. B. den per Link vorausgewählten Zustand)
+  function nextOpenStep() {
+    for (let i = current + 1; i < steps.length; i++) {
+      if (!validateStep(steps[i], false)) return i;
+    }
+    return steps.length - 1;
+  }
+
   function firstIncompleteStep() {
     const index = steps.findIndex((step) => !validateStep(step, false));
     return index === -1 ? steps.length - 1 : index;
@@ -132,7 +140,7 @@
       const step = steps[current];
       const done = visibleGroups(step).every((g) => g.querySelector("input:checked"));
       if (step.contains(target) && done && current < steps.length - 1) {
-        setTimeout(() => show(current + 1), AUTO_NEXT_DELAY);
+        setTimeout(() => show(nextOpenStep()), AUTO_NEXT_DELAY);
       }
     }
     save();
@@ -162,9 +170,10 @@
     const hadPhotos = data._photos > 0;
     delete data._photos;
 
-    // Vorauswahl aus dem Link (?art=…) hat Vorrang
-    const preselected = form.querySelector('input[name="fahrzeugart"]:checked');
-    if (preselected) data.fahrzeugart = preselected.value;
+    // Vorauswahl aus dem Link (?art=…, ?zustand=…) hat Vorrang
+    form.querySelectorAll("input[type=radio]:checked").forEach((radio) => {
+      data[radio.name] = radio.value;
+    });
 
     for (const [name, value] of Object.entries(data)) {
       const field = form.elements[name];
