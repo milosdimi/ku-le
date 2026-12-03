@@ -200,16 +200,15 @@ function admin_write_vehicles(array $list): void
 {
     $file = vehicles_file();
 
-    // Sicherung der alten Version (data/backup/), die ältesten werden gelöscht
+    // Sicherung der alten Version: 30 Plätze im Kreis (data/backup/fahrzeuge-1.json … -30.json),
+    // der älteste wird überschrieben. Welcher Platz als Nächstes dran ist, steht in data/backup/naechste.txt
     if (is_file($file)) {
         $backupDir = dirname($file) . '/backup';
         if (is_dir($backupDir) || @mkdir($backupDir, 0755)) {
-            @copy($file, $backupDir . '/fahrzeuge-' . date('Ymd-His') . '.json');
-            $backups = glob($backupDir . '/fahrzeuge-*.json') ?: [];
-            sort($backups);
-            foreach (array_slice($backups, 0, max(0, count($backups) - BACKUP_KEEP)) as $old) {
-                @unlink($old);
-            }
+            $slot = (int) @file_get_contents($backupDir . '/naechste.txt');
+            $slot = $slot >= 1 && $slot <= BACKUP_KEEP ? $slot : 1;
+            @copy($file, $backupDir . '/fahrzeuge-' . $slot . '.json');
+            @file_put_contents($backupDir . '/naechste.txt', (string) ($slot % BACKUP_KEEP + 1));
         }
     }
 
@@ -376,19 +375,20 @@ function photo_delete(string $id, string $name): void
     @unlink($dir . '/' . photo_small_name($name));
 }
 
-/** Alle Fotos eines Fahrzeugs löschen (beim Löschen des Fahrzeugs). */
-function photo_delete_all(string $id): void
+/**
+ * Alle Fotos eines Fahrzeugs löschen (beim Löschen des Fahrzeugs).
+ * Bewusst nur die eingetragenen Fotos – kein Durchsuchen des Ordners
+ * (der Virenscanner am Server hält Ordner-Auflisten + Löschen für eine Webshell).
+ */
+function photo_delete_all(array $v): void
 {
-    $dir = vehicle_photo_dir($id);
-    if (!preg_match('/^[a-z0-9-]+$/', $id) || !is_dir($dir)) {
+    if (!preg_match('/^[a-z0-9-]+$/', $v['id'])) {
         return;
     }
-    foreach (scandir($dir) ?: [] as $file) {
-        if (preg_match('/^[a-z0-9-]+\.(webp|jpe?g)$/', $file)) {
-            @unlink("$dir/$file");
-        }
+    foreach ($v['bilder'] as $name) {
+        photo_delete($v['id'], (string) $name);
     }
-    @rmdir($dir);
+    @rmdir(vehicle_photo_dir($v['id']));   // klappt nur, wenn der Ordner leer ist
 }
 
 /** Für die Antwort an verwaltung.js: [{name, src}] */

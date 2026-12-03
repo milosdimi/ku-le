@@ -131,14 +131,14 @@ if (admin_credentials() && $_SERVER['REQUEST_METHOD'] === 'POST') {
                     admin_redirect('ok=sortiert#v-' . rawurlencode($id));
 
                 case 'delete':
-                    $deleted = false;
+                    $deleted = null;
                     admin_update_vehicles(function (array $list) use ($id, &$deleted): array {
-                        $deleted = isset($list[$id]);
+                        $deleted = $list[$id] ?? null;
                         unset($list[$id]);
                         return $list;
                     });
                     if ($deleted) {
-                        photo_delete_all($id);
+                        photo_delete_all($deleted);
                     }
                     admin_redirect('ok=geloescht');
 

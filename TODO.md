@@ -280,7 +280,7 @@ Kein Git, kein JSON von Hand.
   Erst nach ein paar Wochen **löschen** (löscht auch alle Fotos).
 
 ### Technik / Sicherheit
-- Daten: `data/fahrzeuge.json` (gesperrt per .htaccess), Sicherungen: `data/backup/` (letzte 30 Speicherungen).
+- Daten: `data/fahrzeuge.json` (gesperrt per .htaccess), Sicherungen: `data/backup/fahrzeuge-1.json` … `-30.json` (die letzten 30 Speicherungen, im Kreis überschrieben; welche die neueste ist, sieht man am Datum im Dateimanager).
 - Fotos: `assets/img/fahrzeuge/<id>/` – je Foto groß (1600 px) + klein (`-640`, für Listen/Vorschau). In `assets/` wird nie PHP ausgeführt.
 - `data/*` und `assets/img/fahrzeuge/*` sind **nicht im Git** → „Update from Remote“ überschreibt nichts.
   Gesichert werden sie über das Namecheap-Backup (bei Bedarf über cPanel → Backup herunterladen).
