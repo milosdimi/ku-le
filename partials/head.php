@@ -18,6 +18,7 @@ $page += [
     'noindex' => false,
     'schema'  => [],
     'preload' => null,
+    'scripts' => [],     // zusätzliche JS-Dateien nur für diese Seite, z. B. ['js/funnel.js']
     'og_image'=> '/assets/img/og-image.jpg',
 ];
 $canonical = abs_url($page['path']);
@@ -61,6 +62,9 @@ $canonical = abs_url($page['path']);
 <?php endif; ?>
   <link rel="stylesheet" href="<?= e(asset('css/style.css')) ?>">
   <script src="<?= e(asset('js/main.js')) ?>" defer></script>
+<?php foreach ($page['scripts'] as $script): ?>
+  <script src="<?= e(asset($script)) ?>" defer></script>
+<?php endforeach; ?>
 
   <!-- Strukturierte Daten (Schema.org) -->
   <?= json_ld(schema_business()) ?>

@@ -62,7 +62,7 @@ require __DIR__ . '/partials/head.php';
       <h2>4. Kontakt- und Ankaufsformular</h2>
       <p>
         Wenn Sie uns über ein Formular eine Anfrage senden, verarbeiten wir die von Ihnen eingegebenen Daten
-        (z. B. Name, E-Mail-Adresse, Telefonnummer, Fahrzeugdaten, Nachricht). Die Daten werden direkt von unserem
+        (z. B. Name, E-Mail-Adresse, Telefonnummer, Fahrzeugdaten, Fotos, Nachricht). Die Daten werden direkt von unserem
         Server per E-Mail an uns übermittelt – es ist kein externer Formular-Dienst beteiligt.
       </p>
       <p>

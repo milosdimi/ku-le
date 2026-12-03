@@ -743,3 +743,227 @@ ul { padding-left: 1.2em; }
 @media (min-width: 900px) {
   .grid--form { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
 }
+
+/* =========================================================
+   Ankauf-Funnel (Kacheln, Schritte, Fotos)
+   ========================================================= */
+.funnel-card { padding: clamp(1.25rem, 4vw, 2.25rem); }
+
+.funnel__step {
+  display: grid;
+  gap: 1.1rem;
+  min-width: 0;
+  margin: 0 0 2.5rem;
+  padding: 0;
+  border: 0;
+}
+.funnel__title {
+  padding: 0;
+  margin-bottom: .35rem;
+  font-family: var(--font-heading);
+  font-size: clamp(1.3rem, 3vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--c-navy-800);
+}
+.funnel__title:focus { outline: none; }
+
+/* Mit JavaScript: nur der aktive Schritt */
+.funnel.is-js .funnel__step { display: none; margin: 0; }
+.funnel.is-js .funnel__step.is-active { display: grid; animation: step-in .35s var(--ease); }
+@keyframes step-in {
+  from { opacity: 0; transform: translateX(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Fortschritt */
+.funnel__progress { margin-bottom: 1.5rem; }
+.funnel__bar { height: 6px; border-radius: 999px; background: var(--c-border); overflow: hidden; }
+.funnel__bar span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--c-blue-400), var(--c-blue-500));
+  transition: width .4s var(--ease);
+}
+.funnel__count { margin: .5rem 0 0; font-size: .85rem; color: var(--c-text-muted); }
+
+/* Navigation */
+.funnel__nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.75rem; }
+.funnel__nav[hidden], .funnel__nav [hidden] { display: none; }
+.funnel__hint {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  font-size: .9rem;
+  color: var(--c-text-muted);
+}
+.funnel .form-status { margin: 1rem 0 0; }
+
+.btn--light { background: var(--c-bg-soft); color: var(--c-text); border-color: var(--c-border); }
+.btn--light:hover { background: var(--c-border); color: var(--c-text); }
+
+/* Kacheln */
+.tile-group[hidden] { display: none; }
+.tile-group + .tile-group { margin-top: .75rem; }
+.tile-group__title {
+  margin: 0 0 .6rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--c-text-muted);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr));
+  gap: .75rem;
+}
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  min-height: 128px;
+  padding: 1.25rem .75rem;
+  border: 2px solid var(--c-border);
+  border-radius: var(--radius);
+  background: #fff;
+  text-align: center;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color .2s, background-color .2s, transform .2s var(--ease), box-shadow .2s;
+}
+.tile:hover { border-color: var(--c-blue-400); transform: translateY(-2px); box-shadow: var(--shadow); }
+.tile input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.tile__icon {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  background: var(--c-blue-100);
+  color: var(--c-blue-500);
+  font-size: 1.6rem;
+  transition: background-color .2s, color .2s;
+}
+.tile__check {
+  position: absolute;
+  top: .55rem;
+  right: .55rem;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--c-blue-500);
+  color: #fff;
+  font-size: .8rem;
+  opacity: 0;
+  transform: scale(.5);
+  transition: opacity .2s, transform .2s var(--ease);
+}
+.tile:has(input:checked) { border-color: var(--c-blue-500); background: var(--c-blue-100); }
+.tile:has(input:checked) .tile__icon { background: var(--c-blue-500); color: #fff; }
+.tile:has(input:checked) .tile__check { opacity: 1; transform: scale(1); }
+.tile:has(input:focus-visible) { outline: 3px solid var(--c-blue-400); outline-offset: 2px; }
+
+/* Kompakte Kacheln (Baujahr, km): Icon links, Text rechts */
+.tiles--compact { grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); gap: .6rem; }
+.tiles--compact .tile {
+  flex-direction: row;
+  justify-content: flex-start;
+  min-height: 0;
+  padding: .8rem 2.2rem .8rem .8rem;
+  text-align: left;
+  font-size: .95rem;
+}
+.tiles--compact .tile__icon { width: 2.2rem; height: 2.2rem; font-size: 1.05rem; flex-shrink: 0; }
+.tiles--compact .tile__check { top: 50%; margin-top: -.75rem; }
+
+/* Foto-Upload */
+.field__label { font-weight: 600; font-size: .95rem; }
+.upload {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  border: 2px dashed var(--c-border);
+  border-radius: var(--radius);
+  background: var(--c-bg-soft);
+  color: var(--c-text);
+  cursor: pointer;
+  transition: border-color .2s, background-color .2s;
+}
+.upload:hover { border-color: var(--c-blue-400); background: var(--c-blue-100); }
+.upload small { color: var(--c-text-muted); }
+.upload__icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--c-blue-500);
+  color: #fff;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+.funnel.is-js .upload__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+}
+.funnel.is-js .upload:has(+ .upload__input:focus-visible) { outline: 3px solid var(--c-blue-400); outline-offset: 2px; }
+
+.thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: .5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.thumbs:empty { display: none; }
+.thumbs li {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--c-bg-soft);
+}
+.thumbs li.is-loading { animation: pulse 1s ease-in-out infinite alternate; }
+@keyframes pulse { from { background: var(--c-bg-soft); } to { background: var(--c-border); } }
+.thumbs img { width: 100%; height: 100%; object-fit: cover; }
+.thumbs li.is-loading img { display: none; }
+.thumbs button {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(7, 19, 31, .75);
+  color: #fff;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.form-status.is-info { background: var(--c-blue-100); color: var(--c-navy-700); }

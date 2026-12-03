@@ -235,16 +235,14 @@ ku-le.cc/                      (= Repo = Webroot)
    - [ ] Texte mit dem Kunden prüfen (v. a. FAQ, Vorteile – nichts versprechen, was nicht stimmt)
    - [ ] Echte Fotos statt Stockbilder
    - [ ] Kartenbild (statisch, OpenStreetMap mit Quellenangabe) im Kontaktbereich
-3. **Phase 3 – Ankauf-Funnel** (Multi-Step mit Klick-Kacheln, ersetzt das jetzige Formular):
-   - Schritt 1: *Was möchten Sie verkaufen?* → Kacheln 🚗 Auto · 🚐 Nutzfahrzeug · 🏍️ Motorrad/Moped · 🚜 Landmaschine
-   - Schritt 2: *Zustand?* → Kacheln Fahrbereit · Mit Mängeln · Unfallschaden · Defekt/nicht fahrbereit
-   - Schritt 3: *Pickerl?* → Ja · Nein · Weiß nicht
-   - Schritt 4: *Baujahr & km* → Kacheln mit Bereichen (vor 2010 · 2010–2015 · 2016–2020 · ab 2021) + km-Bereiche
-   - Schritt 5: Marke/Modell (Textfeld mit Vorschlägen) + optional Fotos (max. 5, Upload als Mail-Anhang)
-   - Schritt 6: Name + Telefon (Pflicht), E-Mail optional, Datenschutz → Senden
-   - Fortschrittsbalken, Zurück-Button, Auswahl bleibt bei Reload erhalten (sessionStorage)
-   - Ohne JavaScript: alle Schritte untereinander als normales Formular (Fallback)
-   - Danach: "Fotos per WhatsApp nachsenden"-Button auf der Danke-Seite (✅ schon da)
+3. **Phase 3 – Ankauf-Funnel** ✅ erledigt (Dezember 2026)
+   - 6 Schritte: Fahrzeugart → Zustand → Pickerl → Baujahr & km → Marke/Modell/Fotos → Kontakt
+   - Kacheln zentral in `inc/funnel.php` (neue Kachel = eine Zeile), Prüfung in `send.php` gegen dieselbe Liste
+   - km wird bei Landmaschinen übersprungen (`skip_if`), Vorauswahl per Link `/ankauf?art=landmaschine`
+   - Fotos: max. 5, im Browser auf 1600 px verkleinert, kommen als Mail-Anhang
+   - Fortschrittsbalken, Zurück/Weiter, Auswahl bleibt bei Reload (sessionStorage; Fotos müssen neu gewählt werden → Hinweis)
+   - Ohne JavaScript: alle Schritte untereinander als normales Formular
+   - Offen: Startseiten-Kacheln auf `/ankauf?art=…` verlinken; auf dem Server `upload_max_filesize`/`post_max_size` prüfen (≥ 20 MB)
 4. **Phase 4 – Fahrzeugbestand:** JSON + `/fahrzeuge`
 5. **Phase 5 – Recht:** Impressum (echte Daten), Datenschutz
 6. **Phase 6 – SEO/AEO/GEO:** Schema, FAQ, llms.txt, Sitemap, Search Console
