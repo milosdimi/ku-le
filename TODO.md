@@ -190,7 +190,7 @@ ku-le.cc/                      (= Repo = Webroot)
       Schutz vor Header-Injection, Antwort-Mail an Kunden (optional)
 - [ ] **Sticky Mobile-Leiste**: 📞 Anrufen | 💬 WhatsApp | ✉️ Anfrage
 - [ ] WhatsApp-Links mit vorausgefülltem Text
-- [ ] Kartenbild + "Route öffnen"-Link
+- [x] Kartenbild + "Route planen"-Link (assets/img/karte/standort.webp, OSM einmalig gerendert)
 - [ ] 404-Seite, Favicon-Set, Web-Manifest
 - [ ] Optional: Statistik ohne Cookies & ohne Fremdserver (z. B. selbst gehostetes Umami oder nur Server-Logs/AWStats in cPanel)
 
@@ -234,7 +234,7 @@ ku-le.cc/                      (= Repo = Webroot)
    Ablauf, Vorteile, FAQ mit Schema, Kontakt), Ankauf, Impressum, Datenschutz, Danke, 404
    - [ ] Texte mit dem Kunden prüfen (v. a. FAQ, Vorteile – nichts versprechen, was nicht stimmt)
    - [ ] Echte Fotos statt Stockbilder
-   - [ ] Kartenbild (statisch, OpenStreetMap mit Quellenangabe) im Kontaktbereich
+   - [x] Kartenbild (statisch, OpenStreetMap mit Quellenangabe) im Kontaktbereich – bei Umzug neu erzeugen lassen
 3. **Phase 3 – Ankauf-Funnel** ✅ erledigt (Dezember 2026)
    - 6 Schritte: Fahrzeugart → Zustand → Pickerl → Baujahr & km → Marke/Modell/Fotos → Kontakt
    - Kacheln zentral in `inc/funnel.php` (neue Kachel = eine Zeile), Prüfung in `send.php` gegen dieselbe Liste

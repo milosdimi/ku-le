@@ -295,6 +295,10 @@ require __DIR__ . '/partials/head.php';
         </ul>
 
         <div class="location mt-2">
+          <a class="location__map" href="<?= e(cfg('address.maps_url')) ?>" target="_blank" rel="noopener" title="Route planen">
+            <img src="<?= e(asset('img/karte/standort.webp')) ?>" width="800" height="450" loading="lazy" decoding="async"
+                 alt="Karte: Ku-Le Cars, <?= e(cfg('address.street')) ?>, <?= e(cfg('address.city')) ?> – bei der Thierseekreuzung">
+          </a>
           <h3><?= icon('pin') ?> Ku-Le Cars</h3>
           <p><?= e(cfg('address.street')) ?><br><?= e(cfg('address.zip')) ?> <?= e(cfg('address.city')) ?>, <?= e(cfg('address.region')) ?></p>
 <?php if (cfg('opening_hours')): ?>
