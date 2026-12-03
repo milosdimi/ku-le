@@ -76,6 +76,7 @@ require __DIR__ . '/partials/head.php';
 <?php endif; ?>
 
 <?php if ($vehicles): ?>
+      <h2 class="visually-hidden">Fahrzeuge im Bestand</h2>
       <div class="vehicle-grid">
 <?php foreach ($vehicles as $v): ?>
 <?php require __DIR__ . '/partials/fahrzeug-karte.php'; ?>

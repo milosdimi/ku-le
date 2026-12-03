@@ -1,12 +1,11 @@
 /**
  * Ku-Le Cars – Haupt-Script (kein Framework).
  * 1. Mobile Navigation   2. Header beim Scrollen   3. Nach-oben-Button
- * 4. Einblend-Animation  5. Formular-Versand  6. Hero-Effekte
+ * 4. (Einblenden = CSS)  5. Formular-Versand  6. Hero-Effekte
  */
 document.addEventListener("DOMContentLoaded", () => {
   initNavigation();
   initHeaderAndTopButton();
-  initReveal();
   initHero();
   document.querySelectorAll("form[data-ajax]").forEach(initForm);
 });
@@ -55,31 +54,7 @@ function initHeaderAndTopButton() {
   });
 }
 
-/* ---------- 4. Einblend-Animation ---------- */
-// Nur Elemente, die beim Laden noch NICHT sichtbar sind, werden animiert.
-// Ohne JavaScript ist alles normal sichtbar.
-function initReveal() {
-  const items = document.querySelectorAll("[data-reveal]");
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!("IntersectionObserver" in window) || reduced) return;
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      });
-    },
-    { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
-  );
-
-  items.forEach((item) => {
-    if (item.getBoundingClientRect().top < window.innerHeight) return;
-    item.classList.add("reveal");
-    observer.observe(item);
-  });
-}
+/* ---------- 4. Einblend-Animation: jetzt reines CSS (animation-timeline: view()) ---------- */
 
 /* ---------- 5. Formular-Versand ---------- */
 // Funktioniert auch ohne JS (normales POST an /send.php mit Weiterleitung).
@@ -150,8 +125,8 @@ function initHero() {
       setTimeout(() => {
         rotator.textContent = words[index];
         rotator.classList.replace("is-out", "is-in");
-        rotator.getBoundingClientRect(); // Startposition übernehmen
-        rotator.classList.remove("is-in");
+        // zwei Frames warten statt Layout zu erzwingen → Startposition ist übernommen
+        requestAnimationFrame(() => requestAnimationFrame(() => rotator.classList.remove("is-in")));
       }, 350);
     }, 2600);
   }

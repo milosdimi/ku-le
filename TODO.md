@@ -325,3 +325,16 @@ Hinweis: `home` wird per CSS gespiegelt (Auto schaut nach links) – bei neuem F
       kein Drittlandtransfer mehr, Seite schneller für Österreich. Danach in `inc/config.php` `hosting.region` auf `'eu'`.
       Achtung: SMTP-Host in `/home/dimiogei/ku-le-mail.php` kann sich dabei ändern.
 - [ ] **Nikola:** Speicherdauer bestätigen (jetzt: Anfragen 6 Monate, Geschäftsunterlagen 7 Jahre) → `inc/config.php` `retention`
+
+---
+
+## Lighthouse (Dezember 2026)
+
+Live vorher (Handy): Start 71 · Ankauf 83 · Fahrzeuge 72 · Datenschutz 93 · Impressum 92 — Barrierefreiheit/Best Practices/SEO 96–100.
+Behoben:
+- [x] Hero-Animationen ohne `filter: blur` / `background-position` → alles über Grafikkarte (translate/opacity)
+- [x] Einblenden beim Scrollen jetzt reines CSS (`animation-timeline: view()`), kein JS mehr → keine erzwungenen Layouts
+- [x] Wortwechsel im Hero ohne erzwungenes Layout
+- [x] Header deckender (Kontrast Menü ≥ 4.5:1), Blur nur am Desktop
+- [x] Logo in passender Größe (360/720 px statt 960 px)
+- [x] /fahrzeuge: Überschriften-Reihenfolge (verstecktes h2)

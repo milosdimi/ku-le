@@ -11,7 +11,7 @@ $navItems = [
   <header class="site-header" data-header>
     <div class="container site-header__inner">
       <a class="brand" href="/" aria-label="Ku-Le Cars – zur Startseite">
-        <img src="/assets/img/brand/logo-text.webp" alt="Ku-Le Cars" width="960" height="130">
+        <img src="/assets/img/brand/logo-text-360.webp" srcset="/assets/img/brand/logo-text-360.webp 360w, /assets/img/brand/logo-text-720.webp 720w" sizes="170px" alt="Ku-Le Cars" width="960" height="130">
       </a>
 
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptmenue" data-nav-toggle>

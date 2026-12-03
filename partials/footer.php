@@ -4,7 +4,7 @@
   <footer class="site-footer">
     <div class="container site-footer__grid">
       <div>
-        <img class="site-footer__logo" src="/assets/img/brand/logo-text.webp" alt="Ku-Le Cars" width="960" height="130" loading="lazy">
+        <img class="site-footer__logo" src="/assets/img/brand/logo-text-360.webp" srcset="/assets/img/brand/logo-text-360.webp 360w, /assets/img/brand/logo-text-720.webp 720w" sizes="220px" alt="Ku-Le Cars" width="960" height="130" loading="lazy">
         <p>Ihr Autohändler in Kufstein für Ankauf und Verkauf von Autos, Nutzfahrzeugen, Motorrädern und Landmaschinen – in jedem Zustand.</p>
       </div>
 
