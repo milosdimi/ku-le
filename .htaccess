@@ -1,0 +1,90 @@
+# =========================================================
+# Ku-Le Cars – Server-Konfiguration (LiteSpeed/Apache, Namecheap)
+# Achtung: Das Repo IST der Webroot → interne Dateien hier sperren!
+# =========================================================
+
+Options -Indexes
+DirectoryIndex index.php
+ErrorDocument 404 /404.php
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# ---------- 1. Interne Dateien & Ordner sperren (→ 403) ----------
+RewriteRule ^(inc|partials|dev)(/|$) - [F,L]
+RewriteRule (^|/)\.(?!well-known/) - [F,L]
+RewriteRule \.(md|log|yml|yaml|lock|sh|bak)$ - [F,L]
+RewriteRule ^(composer\.(json|lock)|package(-lock)?\.json)$ - [F,L]
+
+# ---------- 2. Nur EINE Adresse: https://www.ku-le.cc ----------
+# Leitet ku-le.cc ohne www, http:// und jeden anderen Hostnamen (z. B. automatische cPanel-Aliase) dauerhaft um.
+RewriteCond %{HTTP_HOST} !^www\.ku-le\.cc$ [NC,OR]
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://www.ku-le.cc%{REQUEST_URI} [R=301,L]
+
+# ---------- 3. Alte URLs der vorherigen Website → neue URLs ----------
+RewriteRule ^index\.html$ / [R=301,L]
+RewriteRule ^ankauf\.html$ /ankauf [R=301,L]
+RewriteRule ^impressum\.html$ /impressum [R=301,L]
+RewriteRule ^datenschutzerklaerung\.html$ /datenschutz [R=301,L]
+RewriteRule ^send_mail\.html$ / [R=301,L]
+RewriteRule ^(style\.css|script\.js|animation\.js|mailer\.js)$ / [R=301,L]
+RewriteRule ^img/ / [R=301,L]
+
+# ---------- 4. Saubere URLs: /ankauf statt /ankauf.php ----------
+# Direkter Aufruf von /seite.php → 301 auf /seite (keine doppelten Inhalte)
+RewriteCond %{THE_REQUEST} \s/+(index)\.php[\s?] [NC]
+RewriteRule ^ / [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+([a-z0-9-]+)\.php[\s?] [NC]
+RewriteCond %1 !^send$
+RewriteRule ^ /%1 [R=301,L]
+
+# Abschließenden Slash entfernen: /ankauf/ → /ankauf
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+# /seite → seite.php (intern, ohne Weiterleitung)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^([a-z0-9-]+)$ $1.php [L]
+</IfModule>
+
+# ---------- 5. Sicherheits-Header ----------
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), interest-cohort=()"
+  # Alles nur vom eigenen Server – keine externen Quellen
+  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+  Header unset X-Powered-By
+</IfModule>
+
+# ---------- 6. Caching ----------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 hour"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 month"
+  ExpiresByType application/manifest+json "access plus 1 week"
+</IfModule>
+# CSS/JS werden mit ?v=Änderungszeit eingebunden → neue Version wird trotzdem sofort geladen.
+
+# ---------- 7. Kompression ----------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/xml application/javascript text/javascript application/json application/manifest+json image/svg+xml
+</IfModule>
+
+AddType application/manifest+json .webmanifest
+AddType font/woff2 .woff2
+AddType image/webp .webp
+AddDefaultCharset UTF-8

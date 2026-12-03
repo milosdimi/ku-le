@@ -1,0 +1,7 @@
+# Lokale Test-Mails (php -S)
+dev/mails.log
+
+# System
+.DS_Store
+Thumbs.db
+.vscode/

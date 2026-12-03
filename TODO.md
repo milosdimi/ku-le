@@ -1,0 +1,250 @@
+# Ku-Le Cars – Relaunch-Plan (Stand: 03.12.2026)
+
+Ziel: Seite modernisieren, schneller machen, rechtlich sauber, besser in Google (SEO),
+in Antwort-Boxen (AEO) und in KI-Antworten wie ChatGPT/Gemini/Perplexity (GEO).
+
+**Leitprinzip: null externe Verbindungen.** Keine CDNs, kein Google Fonts, kein Google-Maps-iFrame,
+kein Formspree. Alles liegt auf dem eigenen Server.
+
+---
+
+## 0. Fakten, Entscheidungen, offene Fragen
+
+### Geklärt
+- **Hosting + Domain:** Namecheap, cPanel, Server LiteSpeed (`.htaccess` funktioniert, PHP vorhanden)
+- **Deployment:** cPanel *Git™ Version Control* → Repo `milosdimi/ku-le`, Branch `main`
+- **Repository Path = Webroot:** `/home/dimiogei/ku-le.cc` → **jede Datei im Repo ist öffentlich!**
+  → interne Dateien (`*.md`, `.cpanel.yml`, `partials/`, `config` …) per `.htaccess` sperren
+- **Geschäft:** Ankauf **und** Verkauf – Autos, Mopeds/Motorräder, Landmaschinen, Nutzfahrzeuge ("Allrounder")
+- Live-Check 03.12.2026: `.git/` gesperrt (403) ✅ · `ku-le.cc` und `www.ku-le.cc` beide 200, kein Redirect ❌ ·
+  keine Security-Header ❌ · `index.html` seit 26.03.2025 nicht geändert
+
+### Entscheidungen (03.12.2026)
+| Thema | Entscheidung | Warum |
+|---|---|---|
+| Bootstrap | **Komplett ersetzen** durch eigenes, schlankes CSS + ~20 Zeilen JS | keine Fremd-Abhängigkeit, ~200 KB weniger; Carousel fällt eh weg |
+| Bootstrap Icons | **Inline-SVG** (nur die ~15 benötigten Icons) | keine Icon-Font, kein CDN |
+| Fonts | Josefin Sans **lokal** als `woff2` | DSGVO, Speed |
+| Header/Footer | **PHP-Includes** (`partials/header.php`, `partials/footer.php`) | einmal pflegen, serverseitig = SEO-sicher, kein Build nötig |
+| URLs | Saubere URLs: `/ankauf`, `/fahrzeuge`, `/impressum`, `/datenschutz` + **301** von alten `.html` | modern, SEO-freundlich |
+| Formulare | **Eigenes `send.php`** mit PHP `mail()` über den Mailserver von cPanel (DKIM/SPF automatisch) | keine Daten an Dritte, kein Limit, **kein Passwort im Code** |
+| Karte | **Statisches Kartenbild (lokal) + Link** "Route in Google Maps öffnen" | null externe Verbindung, kein Consent |
+| Fahrzeugbestand | `data/fahrzeuge.json`, **von PHP serverseitig** gerendert | Google & KI-Crawler sehen alle Fahrzeuge |
+| Cookie-Banner | **entfällt** (keine Cookies, keine externen Dienste) | ehrlicher, schneller, kein Consent nötig |
+| Ankauf-Formular | **Multi-Step-Funnel mit Klick-Kacheln** (Icons) statt langem Formular | Leute brechen bei langen Formularen nach 2–3 Feldern ab |
+| PHP-Version | Code läuft ab **8.1** (Server aktuell 8.1, gilt für alle 36 Domains) | 8.1 ist seit 12/2025 ohne Security-Updates → später global auf 8.3 heben, vorher alte Projekte prüfen |
+
+### Noch offen
+- [ ] **Echte Firmendaten fürs Impressum** (Milos besorgt: FN, Firmenbuchgericht, UID, Gewerbe) → in `inc/config.php` eintragen
+- [x] Richtige E-Mail: **`info@ku-le.cc`**
+- [x] PHP-Version am Server: 8.1 (Account-Standard)
+- [x] Postfach **`web@ku-le.cc`** angelegt (Absender der Formular-Mails, fängt Bounces)
+- [ ] cPanel → *Email Deliverability* → bei ku-le.cc müssen **SPF und DKIM grün** sein
+- [ ] Hosting-Standort Namecheap (USA/EU?) + Auftragsverarbeitungsvertrag → Datenschutz Abschnitt 3
+- [ ] Logo als Vektor (SVG/AI/PDF) vom Kunden? Aktuell nur JPEG mit weißem Hintergrund
+- [ ] Öffnungszeiten / Termin nur nach Vereinbarung?
+- [ ] Wo werden Fahrzeuge aktuell inseriert? (willhaben.at? mobile.de? autoscout24?)
+- [ ] Echte Fotos: Platz, Team, Fahrzeuge
+- [ ] Google-Unternehmensprofil vorhanden? Link + Bewertungen?
+- [ ] Geschäftliche Facebook-/Instagram-Seite? (aktuell private Profile verlinkt)
+- [ ] Einzugsgebiet: nur Tirol oder ganz Österreich (+ Bayern)?
+- [ ] Domain `ku-le.cc` verlängern + Auto-Renew; zusätzlich `ku-le.at` sichern?
+
+---
+
+## 1. Kritisch – Fehler & Recht
+
+### 1.1 Recht / DSGVO
+- [ ] **Impressum hat Fake-Daten**: `FN 123456a`, `ATU12345678`, `Handelsgericht Wien`
+      (für Kufstein: Landesgericht Innsbruck) → echte Daten
+- [ ] Impressum ergänzen: WKO Tirol, Gewerbe, Berufsrecht (GewO)
+- [ ] Absatz EU-OS-Plattform entfernen (Plattform 2025 eingestellt)
+- [ ] Datenschutzerklärung neu: Hosting (Namecheap), Server-Logs, Kontaktformular (eigener Server),
+      WhatsApp-/Telefon-Links, Speicherdauer, Betroffenenrechte, Beschwerde bei dsb.gv.at
+- [ ] Formulare: Pflicht-Hinweis/Checkbox Datenschutz
+
+### 1.2 Bugs (werden beim Umbau automatisch behoben)
+- [x] Hero-Titel doppelt (Typewriter hängt Text an vorhandenen `<h1>` an)
+- [x] **Canonical auf allen Seiten = Startseite** → Unterseiten werden nicht indexiert
+- [x] `og:image` → `img/ku-le-preview.jpg` existiert nicht
+- [x] www / ohne www / andere Hostnamen uneinheitlich + kein 301
+- [x] Formular zeigt bei Fehler nichts an
+- [x] Unterseiten: Cookie-Banner & Scroll-Top ohne JS, Navi immer "Home" aktiv
+- [x] `send_mail.html`: doppeltes `<h1>`, indexierbar
+- [x] SVG-Wellen: `fill: linear-gradient()` ungültig → schwarz
+- [x] © 2024 fest im Footer
+- [x] Impressum/Datenschutz: `bg-light` + weißer Text = schlecht lesbar
+- [x] Bild `hero2.jpg` mit Kennzeichen „NICE ASS“ entfernt, Dollar-Bild entfernt
+
+---
+
+## 2. Neue Ordnerstruktur
+
+```
+ku-le.cc/                      (= Repo = Webroot)
+├── index.php                  Startseite
+├── ankauf.php                 Auto verkaufen (Formular)
+├── fahrzeuge.php              Bestand (aus data/fahrzeuge.json)
+├── kontakt.php                Kontakt (optional, sonst Sektion auf Startseite)
+├── impressum.php
+├── datenschutz.php
+├── danke.php                  Bestätigung nach Formular (noindex)
+├── 404.php
+├── send.php                   Formular-Handler (POST) → SMTP
+├── .htaccess                  Redirects, saubere URLs, Header, Sperren
+├── robots.txt
+├── sitemap.xml
+├── llms.txt
+├── site.webmanifest
+├── partials/                  (per .htaccess gesperrt)
+│   ├── head.php               <head>: Meta, OG, Canonical, Schema – pro Seite per Variablen
+│   ├── header.php             Navigation (aktiver Link automatisch)
+│   ├── footer.php
+│   ├── icons.php              SVG-Icon-Funktion icon('phone')
+│   └── mobile-bar.php         Sticky-Leiste Anrufen/WhatsApp/Anfrage
+├── inc/                       (gesperrt)
+│   ├── config.php             Firmendaten an EINER Stelle (Name, Tel, Adresse, Öffnungszeiten)
+│   └── init.php               Hilfsfunktionen (e(), cfg(), asset(), Schema)
+├── dev/router.php             nur lokal: saubere URLs für php -S (am Server gesperrt)
+├── data/
+│   └── fahrzeuge.json         Fahrzeugbestand – Milos pflegt nur diese Datei
+└── assets/
+    ├── css/style.css          eigenes CSS (CSS-Variablen, Grid, kein Bootstrap)
+    ├── js/main.js             Navi-Toggle, Scroll-Top, Animationen, Fahrzeug-Filter
+    ├── js/form.js             Validierung, Ladezustand, Fehlermeldungen
+    ├── fonts/josefin-sans/*.woff2
+    ├── img/                   hero/, fahrzeuge/, og/, map/ (AVIF/WebP + srcset)
+    └── icons/                 favicon.ico, favicon.svg, apple-touch-icon.png, 192/512
+```
+
+**Keine Geheimnisse im Repo:** Der Mailversand nutzt `mail()` des Servers – es gibt kein Passwort.
+Falls später doch etwas Geheimes nötig ist: Datei **außerhalb** des Webroots (`/home/dimiogei/`).
+
+**Lokal entwickeln:** `php -S localhost:8000 dev/router.php` im Projektordner → http://localhost:8000
+(Router ersetzt lokal die `.htaccess`; Formular-Mails landen in `dev/mails.log` statt im Postfach.)
+
+---
+
+## 3. Performance
+- [ ] Bilder → AVIF/WebP + `srcset`, `width`/`height`, `loading="lazy"`, Hero `fetchpriority="high"`
+- [ ] `car-9031576_640.png` (323 KB) → WebP
+- [ ] Font preload (`woff2`), `font-display: swap`, nur benötigte Schnitte (Subset Latin)
+- [ ] Logo als SVG/PNG (Dateiendung `.JPEG` groß geschrieben = riskant)
+- [ ] Caching + Kompression in `.htaccess`
+- [ ] Ziel: Lighthouse ≥ 95 überall (mobil)
+
+---
+
+## 4. SEO
+- [ ] Pro Seite eigener `<title>`, `description`, Canonical, OG/Twitter (über `partials/head.php`)
+- [ ] Keywords: *Autoankauf Kufstein, Auto verkaufen Tirol, Gebrauchtwagen Kufstein, Gebrauchtwagenhändler Tirol,
+      Unfallauto verkaufen, Auto ohne Pickerl verkaufen, Motorrad Ankauf Tirol, Traktor/Landmaschinen Ankauf*
+- [ ] Beschreibende Alt-Texte, saubere Überschriften-Hierarchie
+- [ ] Mehr echter Text-Inhalt auf der Startseite
+- [ ] Optional später: lokale Seiten (Wörgl, Kitzbühel, Innsbruck) – nur mit eigenem Text
+- [ ] `sitemap.xml` neu (www, saubere URLs, inkl. `/fahrzeuge`), `robots.txt` aufräumen
+      (`Disallow: /*.json$` raus, Sitemap-URL mit www)
+- [ ] `lang="de-AT"`
+- [ ] Google Search Console + Bing Webmaster Tools, Sitemap einreichen
+- [ ] NAP (Name, Adresse, Telefon) überall identisch – kommt aus `inc/config.php`
+
+---
+
+## 5. AEO & GEO
+- [ ] Schema.org **`AutoDealer`** (Adresse, `geo`, Öffnungszeiten, `areaServed`, `sameAs`, `priceRange`)
+- [ ] **FAQ** + `FAQPage`-Schema (ohne Pickerl? Abholung? Bezahlung? Unterlagen? Abmeldung?)
+- [ ] Ablauf "In 3 Schritten verkaufen" (`HowTo`)
+- [ ] Pro Fahrzeug `Car`/`Vehicle` + `Offer` (serverseitig aus JSON)
+- [ ] `BreadcrumbList`, `WebSite`, `ContactPage`
+- [ ] **`llms.txt`**: Wer, Was, Wo, Kontakt, Leistungen – kurz & faktisch
+- [ ] Eindeutige Fakten-Sätze im Text ("Ku-Le Cars ist ein Autohändler in Kufstein, Tirol, …")
+- [ ] Verzeichnisse: Google Unternehmensprofil, Bing Places, Apple Business Connect, Herold, WKO Firmen A-Z
+- [ ] Echte Google-Bewertungen verlinken/zitieren (kein Fake-`AggregateRating`)
+- [ ] KI-Crawler in robots.txt erlauben (GPTBot, ClaudeBot, PerplexityBot, Google-Extended)
+
+---
+
+## 6. Design & Inhalt
+- [ ] Ruhigeres, modernes Design, Dark-Blue beibehalten, Farben über CSS-Variablen vereinheitlichen
+- [ ] Hero: **ein** starkes Bild, Botschaft "Ankauf & Verkauf", 2 Buttons (Fahrzeuge ansehen / Auto verkaufen)
+- [ ] Kein Typewriter, keine Slider; dezente Einblend-Animationen mit `prefers-reduced-motion`
+- [ ] Startseite-Sektionen: Vorteile · Was wir kaufen & verkaufen (Karten) · Neueste Fahrzeuge (3–6 aus JSON) ·
+      Ablauf 3 Schritte · Bewertungen · FAQ · Kontakt + Kartenbild
+- [ ] Navigation: Home | Fahrzeuge | Ankauf | Kontakt
+- [ ] Impressum/Datenschutz im gleichen Design
+
+---
+
+## 7. Features
+- [ ] **Fahrzeugbestand** `/fahrzeuge`:
+  - [ ] Karten (Bild, Marke/Modell, Baujahr, km, Kraftstoff, Leistung, Preis), Badges "Neu" / "Verkauft"
+  - [ ] Filter nach Kategorie (Auto / Moped & Motorrad / Landmaschine / Nutzfahrzeug) – funktioniert auch ohne JS
+  - [ ] "Anfragen"-Button → WhatsApp mit Fahrzeugname vorausgefüllt
+  - [ ] Optional: Detailseite `/fahrzeuge/<slug>` mit Bildergalerie
+  - [ ] Kurze Anleitung `data/README` wie man ein Fahrzeug einträgt
+- [ ] **Ankauf-Formular** neu (mehrstufig, Handy-freundlich): Fahrzeugart, Marke, Modell, Baujahr, km,
+      Kraftstoff, Getriebe, Zustand, Pickerl bis, Unfall, PLZ, Wunschpreis, Nachricht,
+      **Foto-Upload** (max. 5 Bilder, Größe/Typ geprüft, als Mail-Anhang)
+- [ ] **PHP-Mailer** (`send.php`): Validierung, Honeypot + Zeitprüfung gegen Spam, Rate-Limit,
+      Schutz vor Header-Injection, Antwort-Mail an Kunden (optional)
+- [ ] **Sticky Mobile-Leiste**: 📞 Anrufen | 💬 WhatsApp | ✉️ Anfrage
+- [ ] WhatsApp-Links mit vorausgefülltem Text
+- [ ] Kartenbild + "Route öffnen"-Link
+- [ ] 404-Seite, Favicon-Set, Web-Manifest
+- [ ] Optional: Statistik ohne Cookies & ohne Fremdserver (z. B. selbst gehostetes Umami oder nur Server-Logs/AWStats in cPanel)
+
+---
+
+## 8. Barrierefreiheit
+- [ ] `aria-label` für Icon-Links, deutsche Labels
+- [ ] Kontrast ≥ 4.5:1, sichtbarer Fokus, Skip-Link, `<main>` überall
+- [ ] `prefers-reduced-motion`
+
+---
+
+## 9. `.htaccess` / Sicherheit
+- [ ] HTTPS erzwingen + **301 `ku-le.cc` → `www.ku-le.cc`**
+- [ ] Saubere URLs: `/ankauf` → `ankauf.php`; 301 von `ankauf.html`, `impressum.html`,
+      `datenschutzerklaerung.html` → `/datenschutz`, `send_mail.html` → `/`
+- [ ] Sperren: `.git`, `*.md`, `partials/`, `inc/`, `.cpanel.yml`, `.editorconfig`, `.gitignore`
+- [ ] `ErrorDocument 404 /404.php`
+- [ ] Header: CSP `default-src 'self'` (ohne `'unsafe-inline'`), HSTS, `X-Content-Type-Options`,
+      `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options`
+- [ ] Caching + Kompression
+- [ ] Nach Push: cPanel → Git → *Update from Remote* (prüfen ob nötig)
+
+---
+
+## 10. Test & Launch
+- [ ] Lokal mit `php -S` testen, `php -l` auf alle Dateien
+- [ ] Handy (iOS Safari, Android Chrome) + Desktop
+- [ ] Lighthouse, Rich Results Test, Schema Validator
+- [ ] Beide Formulare live testen (Mail kommt an? Spam-Ordner?)
+- [ ] Alle alten URLs → 301 prüfen, keine 404
+- [ ] Sitemap in Search Console neu einreichen
+
+---
+
+## Reihenfolge
+
+1. ✅ **Phase 1 – Fundament** (03.12.2026): Ordnerstruktur, PHP-Partials + `config.php`, Fonts lokal,
+   SVG-Icons, eigenes CSS (Bootstrap raus), `.htaccess`, `send.php`, robots/sitemap/llms.txt, Favicons
+2. ✅ **Phase 2 – Design & Inhalt** (03.12.2026): neue Startseite (Hero, Ankauf/Verkauf, Fahrzeugarten,
+   Ablauf, Vorteile, FAQ mit Schema, Kontakt), Ankauf, Impressum, Datenschutz, Danke, 404
+   - [ ] Texte mit dem Kunden prüfen (v. a. FAQ, Vorteile – nichts versprechen, was nicht stimmt)
+   - [ ] Echte Fotos statt Stockbilder
+   - [ ] Kartenbild (statisch, OpenStreetMap mit Quellenangabe) im Kontaktbereich
+3. **Phase 3 – Ankauf-Funnel** (Multi-Step mit Klick-Kacheln, ersetzt das jetzige Formular):
+   - Schritt 1: *Was möchten Sie verkaufen?* → Kacheln 🚗 Auto · 🚐 Nutzfahrzeug · 🏍️ Motorrad/Moped · 🚜 Landmaschine
+   - Schritt 2: *Zustand?* → Kacheln Fahrbereit · Mit Mängeln · Unfallschaden · Defekt/nicht fahrbereit
+   - Schritt 3: *Pickerl?* → Ja · Nein · Weiß nicht
+   - Schritt 4: *Baujahr & km* → Kacheln mit Bereichen (vor 2010 · 2010–2015 · 2016–2020 · ab 2021) + km-Bereiche
+   - Schritt 5: Marke/Modell (Textfeld mit Vorschlägen) + optional Fotos (max. 5, Upload als Mail-Anhang)
+   - Schritt 6: Name + Telefon (Pflicht), E-Mail optional, Datenschutz → Senden
+   - Fortschrittsbalken, Zurück-Button, Auswahl bleibt bei Reload erhalten (sessionStorage)
+   - Ohne JavaScript: alle Schritte untereinander als normales Formular (Fallback)
+   - Danach: "Fotos per WhatsApp nachsenden"-Button auf der Danke-Seite (✅ schon da)
+4. **Phase 4 – Fahrzeugbestand:** JSON + `/fahrzeuge`
+5. **Phase 5 – Recht:** Impressum (echte Daten), Datenschutz
+6. **Phase 6 – SEO/AEO/GEO:** Schema, FAQ, llms.txt, Sitemap, Search Console
+7. **Phase 7 – Test & Launch**

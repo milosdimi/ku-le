@@ -1,37 +1,23 @@
-# -------------------------
-# 🦾 Robots.txt für www.ku-le.cc
-# -------------------------
-
-# Erlaube allen Suchmaschinen den Zugriff auf die Hauptseiten
+# robots.txt – www.ku-le.cc
 User-agent: *
-Disallow: /admin/
-Disallow: /tmp/
-Disallow: /private/
-Disallow: /backup/
-Disallow: /cgi-bin/
-Disallow: /test/
-Disallow: /scripts/
-Disallow: /config/
-Disallow: /server/
-Disallow: /mail/
-Disallow: /core/
+Allow: /
+Disallow: /send.php
+Disallow: /danke
 
-# Erlaube den Zugriff auf diese wichtigen Seiten
-Allow: / 
-Allow: /index.html
-Allow: /ankauf.html
-Allow: /impressum.html
-Allow: /datenschutzerklaerung.html
-Allow: /style.css
-Allow: /img/
+# KI-Suchmaschinen ausdrücklich erlaubt (GEO – Sichtbarkeit in ChatGPT, Claude, Perplexity, Gemini)
+User-agent: GPTBot
+Allow: /
 
-# Blockiere Zugriffe auf unnötige Ressourcen
-Disallow: /*.log$
-Disallow: /*.json$
-Disallow: /*.env$
-Disallow: /*.bak$
-Disallow: /*.sql$
-Disallow: /*.zip$
+User-agent: OAI-SearchBot
+Allow: /
 
-# Sitemap für bessere SEO
-Sitemap: https://ku-le.cc/sitemap.xml
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://www.ku-le.cc/sitemap.xml
