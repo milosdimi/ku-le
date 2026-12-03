@@ -2,7 +2,8 @@
 /**
  * Formular-Versand (Kontakt + Ankauf).
  *
- * - Versand über PHP mail() → Exim des Servers (cPanel signiert mit DKIM/SPF, kein Passwort nötig)
+ * - Versand per SMTP-Login über web@ku-le.cc (Zugangsdaten AUSSERHALB des Webordners, siehe inc/smtp.php)
+ * - Fallback: PHP mail(), falls Zugangsdaten fehlen oder SMTP ausfällt → Formular fällt nie aus
  * - Spam-Schutz: Honeypot-Feld, Mindest-Ausfüllzeit, Rate-Limit pro IP
  * - Antwortet mit JSON (für JavaScript) oder leitet weiter (ohne JavaScript)
  * - Lokal (php -S): Mail wird NICHT gesendet, sondern in dev/mails.log geschrieben
@@ -11,6 +12,7 @@
 declare(strict_types=1);
 
 require __DIR__ . '/inc/init.php';
+require __DIR__ . '/inc/smtp.php';
 
 /* ---------- Formular-Definitionen ---------- */
 // Pro Feld: Label in der Mail, Pflichtfeld?, maximale Länge, Typ
@@ -175,6 +177,7 @@ $headers = [
 ];
 
 $body = implode("\n", $lines);
+$body = wordwrap($body, 900, "\n", false); // SMTP erlaubt max. 998 Zeichen pro Zeile
 $encodedSubject = encode_header($subject);
 
 /* ---------- Senden ---------- */
@@ -188,7 +191,29 @@ if ($isLocal) {
     @mkdir(__DIR__ . '/dev', 0775, true);
     $sent = file_put_contents(__DIR__ . '/dev/mails.log', $log, FILE_APPEND) !== false;
 } else {
-    $sent = mail(cfg('mail.to'), $encodedSubject, $body, $headers, '-f' . $from);
+    $sent = false;
+
+    // 1. Versuch: SMTP mit Login (sauberer Absender, keine "Sender:"-Zeile vom Server)
+    $smtp = smtp_credentials();
+    if ($smtp !== null) {
+        $headerLines = array_map(fn ($k, $v) => "{$k}: {$v}", array_keys($headers), $headers);
+        $message = 'Date: ' . date(DATE_RFC2822) . "\n"
+            . 'To: ' . cfg('mail.to') . "\n"
+            . 'Subject: ' . $encodedSubject . "\n"
+            . implode("\n", $headerLines) . "\n\n"
+            . $body;
+        try {
+            smtp_send($smtp, $from, cfg('mail.to'), $message);
+            $sent = true;
+        } catch (Throwable $e) {
+            error_log('[ku-le] ' . $e->getMessage() . ' → Fallback auf mail()');
+        }
+    }
+
+    // 2. Fallback: PHP mail()
+    if (!$sent) {
+        $sent = mail(cfg('mail.to'), $encodedSubject, $body, $headers, '-f' . $from);
+    }
 }
 
 if (!$sent) {

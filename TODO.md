@@ -27,7 +27,7 @@ kein Formspree. Alles liegt auf dem eigenen Server.
 | Fonts | Josefin Sans **lokal** als `woff2` | DSGVO, Speed |
 | Header/Footer | **PHP-Includes** (`partials/header.php`, `partials/footer.php`) | einmal pflegen, serverseitig = SEO-sicher, kein Build nötig |
 | URLs | Saubere URLs: `/ankauf`, `/fahrzeuge`, `/impressum`, `/datenschutz` + **301** von alten `.html` | modern, SEO-freundlich |
-| Formulare | **Eigenes `send.php`** mit PHP `mail()` über den Mailserver von cPanel (DKIM/SPF automatisch) | keine Daten an Dritte, kein Limit, **kein Passwort im Code** |
+| Formulare | **Eigenes `send.php`**: SMTP-Login über `web@ku-le.cc` (eigener Mini-Client `inc/smtp.php`), Fallback `mail()` | keine Daten an Dritte; ohne SMTP setzt Exim eine `Sender: dimiogei@…`-Zeile. Passwort in `/home/dimiogei/ku-le-mail.php` (außerhalb Webroot, nie im Git) |
 | Karte | **Statisches Kartenbild (lokal) + Link** "Route in Google Maps öffnen" | null externe Verbindung, kein Consent |
 | Fahrzeugbestand | `data/fahrzeuge.json`, **von PHP serverseitig** gerendert | Google & KI-Crawler sehen alle Fahrzeuge |
 | Cookie-Banner | **entfällt** (keine Cookies, keine externen Dienste) | ehrlicher, schneller, kein Consent nötig |
@@ -117,8 +117,9 @@ ku-le.cc/                      (= Repo = Webroot)
     └── icons/                 favicon.ico, favicon.svg, apple-touch-icon.png, 192/512
 ```
 
-**Keine Geheimnisse im Repo:** Der Mailversand nutzt `mail()` des Servers – es gibt kein Passwort.
-Falls später doch etwas Geheimes nötig ist: Datei **außerhalb** des Webroots (`/home/dimiogei/`).
+**Keine Geheimnisse im Repo:** SMTP-Passwort liegt nur am Server in `/home/dimiogei/ku-le-mail.php`
+(Vorlage: `inc/ku-le-mail.example.php`). SMTP-Host = Namecheap-Servername (`premium55.web-hosting.com`),
+**nicht** `mail.ku-le.cc` (Zertifikat lautet auf `*.web-hosting.com`).
 
 **Lokal entwickeln:** `php -S localhost:8000 dev/router.php` im Projektordner → http://localhost:8000
 (Router ersetzt lokal die `.htaccess`; Formular-Mails landen in `dev/mails.log` statt im Postfach.)
