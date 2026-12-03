@@ -296,3 +296,18 @@ Zweiter Absatz.",
 4. Verkauft? `"status": "verkauft"` setzen. Nach ein paar Wochen Eintrag + Fotoordner löschen.
 
 **Später möglich:** kleine Admin-Seite (Fahrzeug per Formular anlegen, Fotos hochladen) – dann braucht es kein Git dafür.
+
+---
+
+## Hero-Video & Bilder austauschen
+
+**Jetzt:** `assets/video/hero.mp4` ist ein **Beispiel** (aus den 3 Hero-Fotos erzeugt, 15 s, ~1 MB).
+
+- Video wird nur am Desktop geladen (Handy/Datensparmodus/"Bewegung reduzieren" → Foto)
+- Video löschen = Startseite zeigt automatisch wieder das Foto
+- Echtes Video: Original in `_roh/` legen (wird nicht hochgeladen) → Claude verkleinert es mit ffmpeg
+  (Ziel: 1280×720 oder 1920×1080, ohne Ton, 10–20 s, 2–4 MB, `-movflags +faststart`) und ersetzt `assets/video/hero.mp4`
+
+**Hero-Fotos** (`assets/img/hero/`): je Seite 3 Größen `-640`, `-1024`, `-1280` als WebP
+(`home-*` Startseite, `ankauf-*` Auto verkaufen, `fahrzeuge-*` Fahrzeuge). Echte Fotos → `_roh/` → Claude erzeugt die Größen.
+Hinweis: `home` wird per CSS gespiegelt (Auto schaut nach links) – bei neuem Foto prüfen.

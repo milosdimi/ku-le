@@ -81,6 +81,7 @@ RewriteRule ^([a-z0-9-]+)$ $1.php [L]
   ExpiresByType image/jpeg "access plus 1 year"
   ExpiresByType image/png "access plus 1 year"
   ExpiresByType image/x-icon "access plus 1 month"
+  ExpiresByType video/mp4 "access plus 1 year"
   ExpiresByType application/manifest+json "access plus 1 week"
 </IfModule>
 # CSS/JS werden mit ?v=Änderungszeit eingebunden → neue Version wird trotzdem sofort geladen.

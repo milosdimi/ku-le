@@ -8,3 +8,6 @@ Thumbs.db
 
 # SMTP-Zugangsdaten – gehören NIE ins Repo (liegen am Server außerhalb des Webordners)
 ku-le-mail.php
+
+# Original-Videos/-Fotos (groß, nur lokal – verkleinerte Versionen kommen nach assets/)
+_roh/
