@@ -170,6 +170,8 @@ $headers = [
     'Content-Type'              => 'text/plain; charset=UTF-8',
     'Content-Transfer-Encoding' => '8bit',
     'X-Mailer'                  => 'ku-le.cc',
+    // Eigene Message-ID mit unserer Domain (sonst setzt der Server seinen Hostnamen ein)
+    'Message-ID'                => '<' . bin2hex(random_bytes(12)) . '@ku-le.cc>',
 ];
 
 $body = implode("\n", $lines);
