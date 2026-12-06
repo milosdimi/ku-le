@@ -242,7 +242,8 @@ ku-le.cc/                      (= Repo = Webroot)
    - Fotos: max. 5, im Browser auf 1600 px verkleinert, kommen als Mail-Anhang
    - Fortschrittsbalken, Zurück/Weiter, Auswahl bleibt bei Reload (sessionStorage; Fotos müssen neu gewählt werden → Hinweis)
    - Ohne JavaScript: alle Schritte untereinander als normales Formular
-   - Offen: Startseiten-Kacheln auf `/ankauf?art=…` verlinken; auf dem Server `upload_max_filesize`/`post_max_size` prüfen (≥ 20 MB)
+   - ✅ Startseiten-Kacheln verlinken auf `/ankauf?art=…`
+   - ✅ Upload-Größe: Fotos werden im Browser auf 1600 px verkleinert (5 Fotos ≈ 2–3 MB) – Test-Mail mit Fotos kam an
 4. **Phase 4 – Fahrzeugbestand** ✅ erledigt (Dezember 2026)
    - `/fahrzeuge` (Liste mit Filter nach Art), `/fahrzeuge/<id>` (Detail mit Fotogalerie, Eckdaten, Anrufen/WhatsApp/E-Mail)
    - Daten in `data/fahrzeuge.json` (gesperrt per .htaccess, nicht im Git), Fotos in `assets/img/fahrzeuge/<id>/`
@@ -304,6 +305,19 @@ Kein Git, kein JSON von Hand.
 - [ ] **Nikola gegenlesen lassen:** stimmen die Ortsbeschreibungen? Entfernungen/Fahrzeiten sind ungefähre Werte
 - [ ] Nach dem Launch: Sitemap in der Google Search Console einreichen, nach 4–8 Wochen prüfen, welche Orte Aufrufe bringen
 - [ ] Später möglich: echte Fotos aus der Region statt des Ankauf-Bildes (eigenes Bild je Ort = noch besser für Google)
+
+---
+
+## Abschluss-Test live (06.12.2026) ✅
+
+- 17 Seiten (Sitemap + Danke + 404): Status, genau eine h1, Canonical, noindex nur bei Danke/404, alle Bilder mit alt + Größe
+- Keine doppelten Titel/Beschreibungen, 50 interne Links/Dateien ohne Fehler, externe Links (Facebook, Instagram, Maps, DSB, RIS, dimit) erreichbar
+- Alte Adressen (`.html`, `/img/…`, `style.css`, `.php`, Slash am Ende) → 301 auf neue Seiten; ohne www / http → https://www
+- Gesperrt (403): `inc/`, `partials/`, `dev/`, `data/`, `.git/`, `.htaccess`, `TODO.md`, `error_log`
+- Sicherheits-Header (HSTS, CSP, X-Frame-Options …) aktiv, Brotli-Kompression, 1 Jahr Cache für CSS/JS/Bilder
+- Echter Browser (Handy + PC): alle Seiten ohne JavaScript-Fehler, nichts zu breit, **keine einzige Anfrage an fremde Server**
+- Ankauf-Formular: Vorauswahl per Link springt zu Schritt 2, Weiter-Logik funktioniert (nicht abgeschickt)
+- Kleinigkeit (bewusst so gelassen): `http://ku-le.cc` braucht 2 Weiterleitungen (http→https→www), für Google unproblematisch
 
 ---
 
