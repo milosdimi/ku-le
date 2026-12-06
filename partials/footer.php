@@ -18,6 +18,15 @@
       </div>
 
       <div>
+        <h2 class="site-footer__title">Autoankauf in der Region</h2>
+        <ul class="link-list">
+<?php require_once __DIR__ . '/../inc/orte.php'; foreach (ORTE as $footerSlug => $footerOrt): ?>
+          <li><a href="<?= e(ort_url($footerSlug)) ?>"><?= e($footerOrt['name']) ?></a></li>
+<?php endforeach; ?>
+        </ul>
+      </div>
+
+      <div>
         <h2 class="site-footer__title">Folgen Sie uns</h2>
         <div class="social">
 <?php if (cfg('social.facebook')): ?>
@@ -43,12 +52,14 @@
     </div>
   </footer>
 
-  <!-- Schnellkontakt am Handy -->
+<?php if (empty($page['admin'])): ?>
+  <!-- Schnellkontakt am Handy (nicht in der Verwaltung) -->
   <nav class="mobile-bar" aria-label="Schnellkontakt">
     <a href="tel:<?= e(cfg('contact.phone')) ?>"><?= icon('phone') ?><span>Anrufen</span></a>
     <a href="<?= e(whatsapp_url('Hallo Ku-Le Cars, ich habe eine Frage:')) ?>" target="_blank" rel="noopener"><?= icon('whatsapp') ?><span>WhatsApp</span></a>
     <a href="/ankauf"><?= icon('car') ?><span>Auto verkaufen</span></a>
   </nav>
+<?php endif; ?>
 
   <button class="to-top" type="button" data-to-top hidden>
     <?= icon('arrow-up') ?><span class="visually-hidden">Nach oben</span>

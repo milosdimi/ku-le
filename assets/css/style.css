@@ -1254,6 +1254,7 @@ ul { padding-left: 1.2em; }
 .vehicle-badge--inline { position: static; display: inline-block; margin-left: .5rem; vertical-align: middle; }
 
 /* ---------- 11. Fahrzeug-Verwaltung (/verwaltung, intern) ---------- */
+body.is-admin { padding-bottom: 0; }   /* keine Kontaktleiste unten */
 .page-head--admin { padding: calc(var(--header-h) + 1.5rem) 0 1.5rem; }
 .page-head--admin h1 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.2rem); }
 .admin-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
@@ -1267,8 +1268,8 @@ ul { padding-left: 1.2em; }
 .admin-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
 .admin-item {
   display: grid;
-  grid-template-columns: 96px 1fr auto;
-  grid-template-areas: "media body body" "status status actions";
+  grid-template-columns: 96px minmax(0, 1fr);
+  grid-template-areas: "media body" "status status" "actions actions";
   gap: .75rem 1rem;
   align-items: center;
   padding: .85rem;
@@ -1288,12 +1289,14 @@ ul { padding-left: 1.2em; }
 }
 .admin-item__media img { width: 100%; height: 100%; object-fit: cover; }
 .admin-item__body { grid-area: body; min-width: 0; }
-.admin-item__title { display: block; font-weight: 700; color: var(--c-text); line-height: 1.3; }
+.admin-item__title { display: block; font-weight: 700; color: var(--c-text); line-height: 1.3; overflow-wrap: anywhere; }
 .admin-item__meta { margin: .25rem 0 0; font-size: .9rem; color: var(--c-text-muted); }
 .admin-item__status { grid-area: status; }
-.admin-item__actions { grid-area: actions; display: flex; gap: .4rem; justify-content: flex-end; align-items: center; }
+.admin-item__actions { grid-area: actions; display: flex; gap: .4rem; align-items: center; }
+.admin-item__actions .btn { flex: 1; }
 @media (min-width: 760px) {
-  .admin-item { grid-template-columns: 120px 1fr 220px auto; grid-template-areas: "media body status actions"; }
+  .admin-item { grid-template-columns: 120px minmax(0, 1fr) 220px auto; grid-template-areas: "media body status actions"; }
+  .admin-item__actions .btn { flex: none; }
 }
 
 .status-select {
@@ -1351,3 +1354,27 @@ ul { padding-left: 1.2em; }
 .admin-form h2 { margin-bottom: .25rem; font-size: 1.35rem; }
 .field__error { margin: 0; color: var(--c-error); font-size: .9rem; font-weight: 600; }
 .admin-delete { margin-top: 1.5rem; text-align: right; }
+
+/* ---------- 12. Ortsseiten (/autoankauf/…) ---------- */
+.hero .breadcrumb { margin-bottom: 1.25rem; color: var(--c-text-invert-muted); }
+.hero__facts {
+  list-style: none; padding: 0; margin: 1.75rem 0 0;
+  display: flex; flex-wrap: wrap; gap: .6rem 1.5rem;
+  color: var(--c-text-invert-muted); font-size: .95rem;
+}
+.hero__facts li { display: flex; align-items: center; gap: .45rem; }
+.hero__facts .icon { color: var(--c-blue-400); }
+.ort-box h3 { display: flex; align-items: center; gap: .5rem; }
+.ort-box h3 .icon { color: var(--c-blue-500); }
+.ort-box .check-list { margin-bottom: 1.25rem; }
+.ort-box .check-list .icon { color: var(--c-blue-500); }
+.ort-box__note { color: var(--c-text-muted); font-size: .95rem; margin-bottom: 1.25rem; }
+.ort-links { margin-top: 3rem; text-align: center; }
+.ort-links h2 { font-size: 1.15rem; margin-bottom: 1rem; }
+.ort-links ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
+.ort-links a {
+  display: inline-block; padding: .5rem 1rem;
+  border: 1.5px solid var(--c-border); border-radius: 999px;
+  color: var(--c-text); text-decoration: none; font-weight: 600; font-size: .95rem;
+}
+.ort-links a:hover { border-color: var(--c-blue-500); color: var(--c-blue-500); }

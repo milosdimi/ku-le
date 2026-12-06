@@ -13,7 +13,7 @@
 
 - Fahrzeugankauf: Pkw, Nutzfahrzeuge, Mopeds, Motorräder, Landmaschinen, Unfallfahrzeuge, E-Autos
 - Fahrzeugverkauf: Gebrauchtfahrzeuge aller Art, aktueller Bestand unter https://www.ku-le.cc/fahrzeuge
-- Kostenlose Abholung in ganz Österreich
+- Kostenlose Abholung in ganz Österreich, Schwerpunkt Bezirk Kufstein und Tiroler Unterland
 - Angebot per Online-Formular, WhatsApp (mit Fotos) oder Telefon
 
 ## Seiten
@@ -21,4 +21,5 @@
 - [Startseite](https://www.ku-le.cc/): Überblick, Ablauf, häufige Fragen, Kontakt
 - [Fahrzeuge](https://www.ku-le.cc/fahrzeuge): aktueller Verkaufsbestand mit Preisen und Fotos
 - [Auto verkaufen](https://www.ku-le.cc/ankauf): Ankauf-Formular für ein unverbindliches Angebot
+- [Autoankauf in der Region](https://www.ku-le.cc/autoankauf): Einzugsgebiet im Bezirk Kufstein mit eigenen Seiten für Kufstein, Wörgl, Kirchbichl, Ebbs & Niederndorf, Söll/Scheffau/Ellmau, Kundl & Radfeld, Kramsach/Brixlegg/Rattenberg, Thiersee & Langkampfen
 - [Impressum](https://www.ku-le.cc/impressum)

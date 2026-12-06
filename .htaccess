@@ -48,6 +48,9 @@ RewriteRule ^(.+)/$ /$1 [R=301,L]
 # Fahrzeug-Detailseite: /fahrzeuge/vw-golf-2016 → fahrzeug.php?id=vw-golf-2016
 RewriteRule ^fahrzeuge/([a-z0-9-]+)$ fahrzeug.php?id=$1 [L,QSA]
 
+# Ortsseite: /autoankauf/woergl → ort.php?ort=woergl
+RewriteRule ^autoankauf/([a-z0-9-]+)$ ort.php?ort=$1 [L,QSA]
+
 # Sitemap wird automatisch erzeugt (inkl. Fahrzeuge)
 RewriteRule ^sitemap\.xml$ sitemap.php [L]
 

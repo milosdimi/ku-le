@@ -5,11 +5,18 @@
  */
 require __DIR__ . '/inc/init.php';
 require __DIR__ . '/inc/fahrzeuge.php';
+require __DIR__ . '/inc/orte.php';
 
 $root = __DIR__;
 $urls = [];
-foreach (['/' => 'index', '/fahrzeuge' => 'fahrzeuge', '/ankauf' => 'ankauf', '/impressum' => 'impressum', '/datenschutz' => 'datenschutz'] as $path => $file) {
+foreach (['/' => 'index', '/fahrzeuge' => 'fahrzeuge', '/ankauf' => 'ankauf', '/autoankauf' => 'autoankauf', '/impressum' => 'impressum', '/datenschutz' => 'datenschutz'] as $path => $file) {
     $urls[$path] = filemtime("$root/$file.php");
+}
+
+// Ortsseiten: Datum = letzte Änderung der Inhalte oder der Vorlage
+$ortTime = max(filemtime("$root/inc/orte.php"), filemtime("$root/ort.php"));
+foreach (array_keys(ORTE) as $slug) {
+    $urls[ort_url($slug)] = $ortTime;
 }
 
 // Fahrzeuge: Datum = letzte Änderung der Liste

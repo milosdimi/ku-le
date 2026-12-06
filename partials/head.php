@@ -8,6 +8,7 @@
  *   noindex     – true = nicht in Google (z. B. Danke-Seite, 404)
  *   schema      – Liste zusätzlicher Schema.org-Arrays
  *   preload     – Bild, das sofort geladen werden soll (Hero)
+ *   admin       – true = interne Verwaltung (eigene App-Beschreibung, keine Kontaktleiste)
  *
  * @var array $page
  */
@@ -20,6 +21,7 @@ $page += [
     'preload' => null,
     'scripts' => [],     // zusätzliche JS-Dateien nur für diese Seite, z. B. ['js/funnel.js']
     'og_image'=> '/assets/img/og-image.jpg',
+    'admin'   => false,
 ];
 $canonical = abs_url($page['path']);
 ?>
@@ -53,7 +55,13 @@ $canonical = abs_url($page['path']);
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/assets/icons/favicon-64.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<?php if ($page['admin']): ?>
+  <!-- Eigene App-Beschreibung: "Zum Startbildschirm" öffnet direkt die Verwaltung -->
+  <link rel="manifest" href="/verwaltung.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="Ku-Le Admin">
+<?php else: ?>
   <link rel="manifest" href="/site.webmanifest">
+<?php endif; ?>
 
   <!-- Schrift + Styles (alles lokal, keine externen Server) -->
   <link rel="preload" href="/assets/fonts/josefin-sans/josefin-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -72,6 +80,6 @@ $canonical = abs_url($page['path']);
   <?= json_ld($schema) ?>
 <?php endforeach; ?>
 </head>
-<body>
+<body<?= $page['admin'] ? ' class="is-admin"' : '' ?>>
   <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 <?php require __DIR__ . '/header.php'; ?>

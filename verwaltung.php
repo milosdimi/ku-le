@@ -242,6 +242,7 @@ $page = [
     'description' => 'Interne Fahrzeug-Verwaltung.',
     'path'        => ADMIN_URL,
     'noindex'     => true,
+    'admin'       => true,
     'scripts'     => $loggedIn ? ['js/verwaltung.js'] : [],
 ];
 

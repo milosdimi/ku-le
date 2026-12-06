@@ -251,6 +251,7 @@ ku-le.cc/                      (= Repo = Webroot)
    - Leer = freundlicher Hinweis + "Suchwunsch per WhatsApp"
    - Lokal (php -S) erscheinen Beispiel-Fahrzeuge aus `dev/fahrzeuge.demo.json`, solange die echte Liste leer ist
    - ✅ Verwaltung `/verwaltung` (Dezember 2026) – siehe Abschnitt „Fahrzeuge pflegen“
+   - ✅ Ortsseiten (Dezember 2026) – siehe Abschnitt „Ortsseiten“
 5. **Phase 5 – Recht:** Impressum (echte Daten), Datenschutz
 6. **Phase 6 – SEO/AEO/GEO:** Schema, FAQ, llms.txt, Sitemap, Search Console
 7. **Phase 7 – Test & Launch**
@@ -289,6 +290,20 @@ Kein Git, kein JSON von Hand.
   Das Cookie betrifft nur die Verwaltung, nicht die Besucher → Datenschutzerklärung („keine Cookies“) bleibt richtig.
 - Lokal (`php -S`): Passwort **`test`**, solange es keine Zugangsdatei gibt. Beispiel-Fahrzeuge (`dev/fahrzeuge.demo.json`)
   erscheinen nur, solange lokal keine echten gespeichert sind.
+
+---
+
+## Ortsseiten – Autoankauf in der Region (Dezember 2026)
+
+- Übersicht `/autoankauf`, je Ort `/autoankauf/<slug>`: Kufstein, Wörgl, Kirchbichl, Ebbs & Niederndorf,
+  Söll/Scheffau/Ellmau, Kundl & Radfeld, Kramsach/Brixlegg/Rattenberg, Thiersee & Langkampfen
+- **Alle Inhalte an einer Stelle:** `inc/orte.php` (Texte, Entfernungen, eigene Fragen, Nachbarorte). Vorlage: `ort.php`
+- Jede Seite hat eigenen Text (sonst wertet Google sie als Kopie ab), Schema.org `Service` + `FAQPage` + Breadcrumb
+- Footer-Spalte „Autoankauf in der Region“, Sitemap + llms.txt automatisch/ergänzt
+- Neuer Ort: Eintrag in `inc/orte.php` ergänzen – Seite, Footer, Übersicht und Sitemap kommen automatisch
+- [ ] **Nikola gegenlesen lassen:** stimmen die Ortsbeschreibungen? Entfernungen/Fahrzeiten sind ungefähre Werte
+- [ ] Nach dem Launch: Sitemap in der Google Search Console einreichen, nach 4–8 Wochen prüfen, welche Orte Aufrufe bringen
+- [ ] Später möglich: echte Fotos aus der Region statt des Ankauf-Bildes (eigenes Bild je Ort = noch besser für Google)
 
 ---
 

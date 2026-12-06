@@ -29,6 +29,11 @@ if (preg_match('#^/fahrzeuge/([a-z0-9-]+)$#', $path, $m)) {
     require "$root/fahrzeug.php";
     return true;
 }
+if (preg_match('#^/autoankauf/([a-z0-9-]+)$#', $path, $m)) {
+    $_GET['ort'] = $m[1];
+    require "$root/ort.php";
+    return true;
+}
 if ($path === '/sitemap.xml') {
     require "$root/sitemap.php";
     return true;
